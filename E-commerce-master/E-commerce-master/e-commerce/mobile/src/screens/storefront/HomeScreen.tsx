@@ -195,10 +195,10 @@ export function HomeScreen() {
             <AppText variant="h3">
               {settings.freeShippingThreshold > 0
                 ? `Free shipping over ${fmt(settings.freeShippingThreshold)}`
-                : 'Fast delivery across Dhaka'}
+                : 'Fast delivery across Bangladesh'}
             </AppText>
             <AppText variant="small" color={colors.muted}>
-              Order today and we will dispatch from our Mirpur studio.
+              Order today and we will dispatch your order right away.
             </AppText>
             <AppText
               variant="small"
@@ -327,7 +327,7 @@ function HeroBanner({
   const content = (
     <View style={styles.heroContent}>
       <AppText variant="label" color="rgba(255,255,255,0.7)" style={{ letterSpacing: 2 }}>
-        SA FWAN · MIRPUR, DHAKA
+        SA FWAN
       </AppText>
       <AppText variant="display" color={colors.white} style={{ marginTop: spacing.md, maxWidth: 640 }}>
         {banner?.title ?? storeName}

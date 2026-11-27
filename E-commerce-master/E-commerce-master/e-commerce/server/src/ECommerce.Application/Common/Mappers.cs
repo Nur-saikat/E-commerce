@@ -413,11 +413,14 @@ public static class Mappers
         SocialLinks = s.SocialLinks,
         FooterAbout = s.FooterAbout,
         CopyrightText = s.CopyrightText,
-        MenuItems = s.MenuItems.Select(m => new MenuItemDto
+        MenuItems = s.MenuItems.Select((m, index) => new MenuItemDto
         {
+            Id = string.IsNullOrWhiteSpace(m.Id) ? $"menu-{index + 1}" : m.Id,
+            ParentId = string.IsNullOrWhiteSpace(m.ParentId) ? null : m.ParentId,
             Label = m.Label,
             Url = m.Url,
-            SortOrder = m.SortOrder
+            SortOrder = m.SortOrder,
+            IsActive = m.IsActive
         }).ToList()
     };
 

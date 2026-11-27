@@ -33,7 +33,7 @@ public class AuthService
         _appOptions = appOptions.Value;
     }
 
-    private const int OtpExpiryMinutes = 10;
+    private const int OtpExpiryMinutes = 5;
     private const int OtpResendSeconds = 60;
     private const int OtpMaxAttempts = 5;
 
@@ -64,14 +64,14 @@ public class AuthService
 
         try
         {
-            await _email.SendAsync(email, "Your Safwan verification code",
-                $"<p>Use this code to finish creating your Safwan account:</p>" +
-                $"<p style=\"font-size:26px;font-weight:700;letter-spacing:8px\">{code}</p>" +
-                $"<p>The code expires in {OtpExpiryMinutes} minutes.</p>", ct);
+            await _email.SendAsync(email, "Your Safwan Shop verification code",
+                BuildOtpEmailHtml(code, OtpExpiryMinutes), ct);
         }
-        catch
+        catch (Exception) when (!_appOptions.ExposeOtp)
         {
-            // Email delivery must not block sign-up; the code can be resent.
+            // Don't leave a challenge the user cannot complete; they can simply retry.
+            await _uow.RegistrationOtps.Collection.DeleteOneAsync(o => o.Id == otp.Id, ct);
+            throw new BadRequestException("We couldn't send the verification email right now. Please try again in a moment.");
         }
 
         return new OtpChallengeResponse
@@ -134,6 +134,8 @@ public class AuthService
         var user = await _uow.Users.FirstOrDefaultAsync(u => u.Email == email && !u.IsDeleted, ct);
         if (user is null || !_hasher.Verify(request.Password, user.PasswordHash))
             throw new UnauthorizedException("Invalid email or password");
+        if (!user.EmailVerified)
+            throw new ForbiddenException("Your email address isn't verified yet. Verify it with the code we emailed you before signing in.");
         if (!user.IsActive)
             throw new ForbiddenException("Your account has been deactivated. Please contact support.");
 
@@ -302,6 +304,58 @@ public class AuthService
         return await _uow.Users.FirstOrDefaultAsync(u => u.Id == userId && !u.IsDeleted, ct)
             ?? throw new UnauthorizedException();
     }
+
+    private static string BuildOtpEmailHtml(string code, int expiryMinutes) => $$"""
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="utf-8" />
+          <meta name="viewport" content="width=device-width, initial-scale=1" />
+          <title>Verify your Safwan Shop email</title>
+        </head>
+        <body style="margin:0;padding:0;background:#F7F5F2;font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:#1C1917;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#F7F5F2;padding:32px 12px;">
+            <tr>
+              <td align="center">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#FFFFFF;border:1px solid #E7E1D8;border-radius:16px;overflow:hidden;">
+                  <tr>
+                    <td style="background:#115E59;padding:26px 32px;">
+                      <div style="font-size:20px;font-weight:700;color:#FFFFFF;letter-spacing:0.4px;">Safwan Shop</div>
+                      <div style="font-size:11px;color:#D7EEEA;letter-spacing:2px;text-transform:uppercase;margin-top:4px;">Mirpur · Dhaka</div>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="padding:32px;">
+                      <h1 style="margin:0 0 12px;font-size:22px;line-height:28px;color:#1C1917;">Confirm your email address</h1>
+                      <p style="margin:0 0 24px;font-size:14px;line-height:22px;color:#44403C;">
+                        Thanks for creating a Safwan account. Enter this one-time code to verify your email address and activate your account:
+                      </p>
+                      <div style="text-align:center;margin:0 0 24px;">
+                        <div style="display:inline-block;background:#F1EDE7;border:1px solid #E7E1D8;border-radius:12px;padding:16px 28px;font-size:34px;font-weight:700;letter-spacing:12px;color:#115E59;font-family:Consolas,'Courier New',monospace;">
+                          {{code}}
+                        </div>
+                      </div>
+                      <p style="margin:0 0 10px;font-size:14px;line-height:22px;color:#44403C;">
+                        This code expires in <strong>{{expiryMinutes}} minutes</strong> and can only be used once.
+                      </p>
+                      <p style="margin:0;font-size:13px;line-height:20px;color:#78716C;">
+                        If you didn't ask for this, you can safely ignore this email — no account will be activated without the code.
+                      </p>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="background:#F7F5F2;border-top:1px solid #E7E1D8;padding:18px 32px;font-size:12px;line-height:18px;color:#78716C;">
+                      Safwan Shop · Mirpur, Dhaka, Bangladesh<br />
+                      This is an automated message — please do not reply.
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+          </table>
+        </body>
+        </html>
+        """;
 
     private async Task<AuthResponse> IssueTokensAsync(User user, string? ip, CancellationToken ct)
     {

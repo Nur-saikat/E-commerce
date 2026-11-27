@@ -35,7 +35,7 @@ export function AboutScreen() {
 
       <Card style={{ padding: spacing.xxl, gap: spacing.lg, backgroundColor: colors.ink }}>
         <AppText variant="display" color={colors.white} style={{ maxWidth: 720 }}>
-          Everyday essentials and little luxuries, chosen with care in Mirpur, Dhaka.
+          Everyday essentials and little luxuries, chosen with care.
         </AppText>
         <AppText variant="body" color={colors.faint} style={{ maxWidth: 720 }}>
           {settings.storeName} began with a simple idea: shopping for your home and family should feel calm, honest and
@@ -117,7 +117,9 @@ export function AboutScreen() {
 
       <Card style={{ padding: spacing.xl, gap: spacing.sm }}>
         <AppText variant="h3">Visit the studio</AppText>
-        <AppText variant="small" color={colors.muted}>{settings.address ?? 'Mirpur, Dhaka, Bangladesh'}</AppText>
+        {settings.address ? (
+          <AppText variant="small" color={colors.muted}>{settings.address}</AppText>
+        ) : null}
         {settings.phone ? <AppText variant="small" color={colors.muted}>Call: {settings.phone}</AppText> : null}
         {settings.email ? <AppText variant="small" color={colors.muted}>Email: {settings.email}</AppText> : null}
       </Card>

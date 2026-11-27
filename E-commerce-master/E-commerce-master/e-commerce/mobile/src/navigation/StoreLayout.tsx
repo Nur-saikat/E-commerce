@@ -1,15 +1,19 @@
-import React, { useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Image, Platform, Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText, Button, SearchInput } from '../components/ui';
+import { Icon } from '../components/icons';
 import { assetUrl } from '../format';
 import { useSettings } from '../state/SettingsContext';
 import { useAuth } from '../state/AuthContext';
 import { useCart } from '../state/CartContext';
 import { useWishlist } from '../state/WishlistContext';
-import { colors, maxContentWidth, spacing } from '../theme';
+import { colors, maxContentWidth, radius, shadow, spacing } from '../theme';
 import { useRouter } from './Router';
 import { StoreFooterContext } from './StoreFooterContext';
+import { StoreMenu } from './StoreMenu';
+import { buildMenuTree, type MenuNode } from './menuTree';
+import { openUrl } from './url';
 
 const navLinks: { label: string; route: string }[] = [
   { label: 'Home', route: 'home' },
@@ -28,18 +32,47 @@ export function StoreLayout({ children }: { children: React.ReactNode }) {
   const cart = useCart();
   const wishlist = useWishlist();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [searchFocus, setSearchFocus] = useState(false);
   const [search, setSearch] = useState('');
+  const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const wide = width >= 960;
   const compact = width < 480;
+  const menuTree = useMemo(() => buildMenuTree(settings.menuItems), [settings.menuItems]);
+  const routeName = router.route.name;
+
+  useEffect(() => {
+    if (wide && menuOpen) {
+      setMenuOpen(false);
+      setSearchFocus(false);
+    }
+  }, [wide, menuOpen]);
+
+  useEffect(() => {
+    setOpenMenuId(null);
+  }, [routeName, wide]);
+
+  const followMenu = (url: string) => {
+    setOpenMenuId(null);
+    openUrl(router, url);
+  };
+
+  const openMenu = (focusSearch = false) => {
+    setSearchFocus(focusSearch);
+    setMenuOpen(true);
+  };
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+    setSearchFocus(false);
+  };
 
   const go = (route: string) => {
-    setMenuOpen(false);
+    closeMenu();
     router.navigate(route);
   };
 
   const submitSearch = () => {
     const term = search.trim();
-    setMenuOpen(false);
     router.navigate('shop', term ? { q: term } : {});
   };
 
@@ -49,8 +82,8 @@ export function StoreLayout({ children }: { children: React.ReactNode }) {
         <View style={styles.announcementInner}>
           <AppText variant="tiny" color={colors.white}>
             {settings.freeShippingThreshold > 0
-              ? `Free delivery on orders over ${settings.currencySymbol}${settings.freeShippingThreshold.toLocaleString()} · Mirpur, Dhaka`
-              : `Curated essentials, delivered across Bangladesh · Mirpur, Dhaka`}
+              ? `Free delivery on orders over ${settings.currencySymbol}${settings.freeShippingThreshold.toLocaleString()}`
+              : 'Curated essentials, delivered across Bangladesh'}
           </AppText>
           {wide ? (
             <Pressable onPress={() => go('rewards')} accessibilityRole="link">
@@ -66,17 +99,46 @@ export function StoreLayout({ children }: { children: React.ReactNode }) {
         <View style={[styles.headerInner, compact ? styles.headerInnerCompact : null]}>
           <Pressable onPress={() => go('home')} style={styles.brand} accessibilityRole="link" accessibilityLabel="Safwan Shop home">
             <AppText variant="h2" style={compact ? styles.brandTitleCompact : undefined}>{settings.storeName}</AppText>
-            <AppText variant="tiny" color={colors.faint} style={{ letterSpacing: 2, textTransform: 'uppercase' }}>
-              Mirpur · Dhaka
-            </AppText>
           </Pressable>
 
           {wide ? (
-            <View style={styles.nav}>
-              {navLinks.map(link => (
-                <Button key={link.route} label={link.label} variant="ghost" size="sm" onPress={() => go(link.route)} />
-              ))}
-            </View>
+            menuTree.length ? (
+              <View style={styles.nav}>
+                {menuTree.map(node => (
+                  <View key={node.id}>
+                    <Button
+                      label={node.label}
+                      variant="ghost"
+                      size="sm"
+                      onPress={() =>
+                        node.children.length
+                          ? setOpenMenuId(current => (current === node.id ? null : node.id))
+                          : followMenu(node.url)
+                      }
+                    />
+                    {node.children.length && openMenuId === node.id ? (
+                      <>
+                        <Pressable
+                          onPress={() => setOpenMenuId(null)}
+                          style={styles.navDismiss}
+                          accessibilityRole="button"
+                          accessibilityLabel="Close menu"
+                        />
+                        <View style={[styles.dropdown, shadow as any]}>
+                          <MenuDropdown nodes={node.children} onPick={followMenu} />
+                        </View>
+                      </>
+                    ) : null}
+                  </View>
+                ))}
+              </View>
+            ) : (
+              <View style={styles.nav}>
+                {navLinks.map(link => (
+                  <Button key={link.route} label={link.label} variant="ghost" size="sm" onPress={() => go(link.route)} />
+                ))}
+              </View>
+            )
           ) : null}
 
           {wide ? (
@@ -86,11 +148,26 @@ export function StoreLayout({ children }: { children: React.ReactNode }) {
           ) : null}
 
           <View style={[styles.actions, compact ? styles.actionsCompact : null]}>
-            {!wide && !compact ? (
-              <IconButton label="Search" glyph="⌕" onPress={() => go('shop')} />
-            ) : null}
-            <IconButton label="Wishlist" glyph="♡" badge={user ? wishlist.items.length : 0} small={compact} onPress={() => go('wishlist')} />
-            <IconButton label="Cart" glyph="⛊" badge={cart.count} small={compact} onPress={() => go('cart')} />
+            <IconButton
+              label="Wishlist"
+              small={compact}
+              badge={user ? wishlist.items.length : 0}
+              onPress={() => go('wishlist')}
+              icon={
+                <Icon
+                  name={user && wishlist.items.length ? 'heart-filled' : 'heart'}
+                  size={compact ? 19 : 21}
+                  color={user && wishlist.items.length ? colors.accent : colors.ink}
+                />
+              }
+            />
+            <IconButton
+              label="Cart"
+              small={compact}
+              badge={cart.count}
+              onPress={() => go('cart')}
+              icon={<Icon name="bag" size={compact ? 19 : 21} color={colors.ink} />}
+            />
             {user?.avatarUrl ? (
               <Pressable
                 onPress={() => go('account')}
@@ -109,32 +186,50 @@ export function StoreLayout({ children }: { children: React.ReactNode }) {
                 />
               </Pressable>
             ) : (
-              <IconButton label={user ? 'Account' : 'Sign in'} glyph="☺" small={compact} onPress={() => go(user ? 'account' : 'login')} />
+              <IconButton
+                label={user ? 'Account' : 'Sign in'}
+                small={compact}
+                onPress={() => go(user ? 'account' : 'login')}
+                icon={<Icon name="user" size={compact ? 19 : 21} color={colors.ink} />}
+              />
             )}
-            {isStaff ? <IconButton label="Admin" glyph="⚙" small={compact} onPress={() => go('admin')} /> : null}
-            {!wide ? <IconButton label="Menu" glyph="☰" small={compact} onPress={() => setMenuOpen(open => !open)} /> : null}
+            {isStaff ? (
+              <IconButton
+                label="Admin"
+                small={compact}
+                onPress={() => go('admin')}
+                icon={<Icon name="sliders" size={compact ? 18 : 20} color={colors.ink} />}
+              />
+            ) : null}
+            {!wide ? (
+              <IconButton
+                label="Menu"
+                small={compact}
+                onPress={() => openMenu()}
+                icon={<Icon name="menu" size={compact ? 20 : 22} color={colors.ink} />}
+              />
+            ) : null}
           </View>
         </View>
 
-        {menuOpen && !wide ? (
-          <View style={styles.mobileMenu}>
-            {navLinks.map(link => (
-              <Button
-                key={link.route}
-                label={link.label}
-                variant="ghost"
-                full
-                onPress={() => go(link.route)}
-                style={{ justifyContent: 'flex-start', paddingHorizontal: spacing.lg }}
-                textStyle={{ color: colors.ink }}
-              />
-            ))}
-            <View style={{ padding: spacing.md }}>
-              <SearchInput value={search} onChangeText={setSearch} onSubmit={submitSearch} placeholder="Search Safwan…" />
-            </View>
+        {!wide ? (
+          <View style={[styles.searchRow, compact ? styles.searchRowCompact : null]}>
+            <Pressable
+              onPress={() => openMenu(true)}
+              accessibilityRole="search"
+              accessibilityLabel="Search the shop"
+              style={({ pressed }) => [styles.searchPill, pressed && { opacity: 0.8 }]}
+            >
+              <Icon name="search" size={18} color={colors.muted} />
+              <AppText variant="small" color={colors.faint} numberOfLines={1} style={{ flex: 1 }}>
+                Search products, brands and categories
+              </AppText>
+            </Pressable>
           </View>
         ) : null}
       </View>
+
+      {!wide ? <StoreMenu open={menuOpen} onClose={closeMenu} autoFocusSearch={searchFocus} /> : null}
 
       <StoreFooterContext.Provider value={<StoreFooter />}>
         <View style={{ flex: 1, width: '100%' }}>{children}</View>
@@ -158,9 +253,8 @@ function StoreFooter() {
           <AppText variant="h3">{settings.storeName}</AppText>
           <AppText variant="small" color={colors.faint}>
             {settings.footerAbout ??
-              'Thoughtful essentials for the home and family, curated in Mirpur, Dhaka and delivered across Bangladesh.'}
+              'Thoughtful essentials for the home and family, delivered across Bangladesh.'}
           </AppText>
-          {settings.address ? <AppText variant="tiny" color={colors.muted}>{settings.address}</AppText> : null}
           {settings.phone ? <AppText variant="tiny" color={colors.muted}>Call {settings.phone}</AppText> : null}
           {settings.email ? <AppText variant="tiny" color={colors.muted}>{settings.email}</AppText> : null}
         </View>
@@ -213,15 +307,59 @@ function StoreFooter() {
   );
 }
 
+function MenuDropdown({
+  nodes,
+  depth = 0,
+  onPick,
+}: {
+  nodes: MenuNode[];
+  depth?: number;
+  onPick: (url: string) => void;
+}) {
+  return (
+    <View>
+      {nodes.map(node => (
+        <React.Fragment key={node.id}>
+          <Pressable
+            disabled={!node.url}
+            onPress={() => node.url && onPick(node.url)}
+            accessibilityRole={node.url ? 'link' : undefined}
+            accessibilityLabel={node.label}
+            style={({ pressed }) => [
+              styles.dropdownItem,
+              { paddingLeft: 12 + depth * 14 },
+              pressed && node.url ? { backgroundColor: colors.surfaceAlt } : null,
+            ]}
+          >
+            <AppText
+              variant="small"
+              weight={depth === 0 ? '600' : '500'}
+              color={node.url ? colors.ink : colors.muted}
+              style={{ flex: 1 }}
+              numberOfLines={1}
+            >
+              {node.label}
+            </AppText>
+            {node.children.length ? (
+              <AppText variant="tiny" color={colors.faint}>{node.children.length}</AppText>
+            ) : null}
+          </Pressable>
+          {node.children.length ? <MenuDropdown nodes={node.children} depth={depth + 1} onPick={onPick} /> : null}
+        </React.Fragment>
+      ))}
+    </View>
+  );
+}
+
 function IconButton({
   label,
-  glyph,
+  icon,
   badge,
   onPress,
   small,
 }: {
   label: string;
-  glyph: string;
+  icon: React.ReactNode;
   badge?: number;
   onPress: () => void;
   small?: boolean;
@@ -233,7 +371,7 @@ function IconButton({
       accessibilityLabel={label}
       style={({ pressed }) => [styles.iconButton, small ? styles.iconButtonSmall : null, pressed && { opacity: 0.65 }]}
     >
-      <AppText variant="title" color={colors.ink}>{glyph}</AppText>
+      {icon}
       {badge && badge > 0 ? (
         <View style={styles.badgeDot}>
           <AppText variant="tiny" color={colors.white} style={{ fontSize: 9 }}>{badge > 99 ? '99+' : badge}</AppText>
@@ -283,6 +421,33 @@ const styles = StyleSheet.create({
   brand: { gap: 0, cursor: 'pointer' as any },
   brandTitleCompact: { fontSize: 20, lineHeight: 24 },
   nav: { flexDirection: 'row', alignItems: 'center', gap: 2, flex: 1 },
+  navDismiss: {
+    position: 'absolute',
+    top: -160,
+    left: -2000,
+    width: 4000,
+    height: 2000,
+    zIndex: 40,
+  },
+  dropdown: {
+    position: 'absolute',
+    top: '100%',
+    left: 0,
+    minWidth: 220,
+    backgroundColor: colors.surface,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.md,
+    paddingVertical: 6,
+    zIndex: 60,
+  },
+  dropdownItem: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+    paddingVertical: 9,
+    paddingRight: 12,
+  },
   actions: { flexDirection: 'row', alignItems: 'center', gap: spacing.xs, marginLeft: 'auto' },
   actionsCompact: { gap: 2 },
   iconButton: {
@@ -324,12 +489,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  mobileMenu: {
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
+  searchRow: {
+    paddingHorizontal: spacing.lg,
+    paddingBottom: spacing.md,
+  },
+  searchRowCompact: {
+    paddingHorizontal: spacing.md,
+    paddingBottom: spacing.sm,
+  },
+  searchPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
     backgroundColor: colors.surface,
-    paddingVertical: spacing.sm,
-    width: '100%',
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.pill,
+    paddingHorizontal: 14,
+    height: 44,
+    cursor: 'pointer' as any,
   },
   footer: {
     backgroundColor: colors.ink,

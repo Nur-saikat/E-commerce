@@ -556,9 +556,12 @@ export interface Notification {
 }
 
 export interface MenuItem {
+  id?: string;
+  parentId?: string | null;
   label: string;
   url: string;
   sortOrder: number;
+  isActive?: boolean;
 }
 
 export interface WebsiteSettings {

@@ -9,7 +9,7 @@ const defaultSettings: Settings = {
   logoUrl: null,
   email: null,
   phone: null,
-  address: 'Mirpur, Dhaka',
+  address: '',
   currency: 'BDT',
   currencySymbol: '৳',
   taxRate: 0,

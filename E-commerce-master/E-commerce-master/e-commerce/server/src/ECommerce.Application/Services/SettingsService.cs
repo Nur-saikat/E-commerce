@@ -66,16 +66,60 @@ public class SettingsService
         settings.SocialLinks = request.SocialLinks ?? new();
         settings.FooterAbout = request.FooterAbout;
         settings.CopyrightText = request.CopyrightText;
-        settings.MenuItems = (request.MenuItems ?? new()).Select(m => new MenuItem
-        {
-            Label = m.Label,
-            Url = m.Url,
-            SortOrder = m.SortOrder
-        }).ToList();
+        settings.MenuItems = NormalizeMenuItems(request.MenuItems);
         settings.UpdatedAt = DateTime.UtcNow;
         settings.UpdatedBy = updatedBy;
         await _uow.WebsiteSettings.UpdateAsync(settings, ct);
         return settings.ToDto();
+    }
+
+    private static List<MenuItem> NormalizeMenuItems(List<MenuItemDto>? items)
+    {
+        var normalized = new List<MenuItem>();
+        var ids = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        foreach (var dto in items ?? new List<MenuItemDto>())
+        {
+            var label = (dto.Label ?? string.Empty).Trim();
+            if (label.Length == 0) continue;
+
+            var id = (dto.Id ?? string.Empty).Trim();
+            if (id.Length == 0 || !ids.Add(id))
+            {
+                id = Guid.NewGuid().ToString("N");
+                ids.Add(id);
+            }
+
+            normalized.Add(new MenuItem
+            {
+                Id = id,
+                ParentId = string.IsNullOrWhiteSpace(dto.ParentId) ? null : dto.ParentId.Trim(),
+                Label = label,
+                Url = (dto.Url ?? string.Empty).Trim(),
+                SortOrder = dto.SortOrder,
+                IsActive = dto.IsActive
+            });
+        }
+
+        var byId = normalized.ToDictionary(m => m.Id, StringComparer.OrdinalIgnoreCase);
+        foreach (var item in normalized)
+        {
+            if (item.ParentId is null) continue;
+
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase) { item.Id };
+            var cursor = item;
+            while (cursor.ParentId is not null)
+            {
+                if (!seen.Add(cursor.ParentId) || !byId.TryGetValue(cursor.ParentId, out var parent))
+                {
+                    item.ParentId = null;
+                    break;
+                }
+                cursor = parent;
+            }
+        }
+
+        return normalized;
     }
 
     public async Task<List<ShippingMethodDto>> GetShippingMethodsAsync(bool includeInactive, CancellationToken ct = default)

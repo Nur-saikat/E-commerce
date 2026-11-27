@@ -1,7 +1,6 @@
 import { Component, OnDestroy, inject, signal } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { HttpErrorResponse } from '@angular/common/http';
+import { Router, RouterLink } from '@angular/router';import { HttpErrorResponse } from '@angular/common/http';
 import { AuthService } from '../../core/services/auth.service';
 import { Icon } from '../../shared/components/icon/icon';
 import { AuthShell } from './auth-shell';
@@ -152,9 +151,12 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
             @if (code.touched && code.invalid) {
               <p class="mt-1.5 text-[11px] text-danger">Enter the 6-digit code from your email.</p>
             }
+            <p class="mt-1.5 text-[11px]" [class.text-danger]="expiresIn() <= 0" [class.text-ink-500]="expiresIn() > 0">
+              {{ expiresIn() > 0 ? 'Code expires in ' + countdown() : 'This code has expired — request a new one.' }}
+            </p>
           </div>
 
-          <button type="submit" class="btn-primary w-full" [disabled]="auth.loading()">
+          <button type="submit" class="btn-primary w-full" [disabled]="auth.loading() || expiresIn() <= 0">
             @if (auth.loading()) {
               <span class="h-4 w-4 animate-spin rounded-full border-2 border-cream/40 border-t-cream"></span>
               Verifying…
@@ -181,13 +183,13 @@ function passwordsMatch(group: AbstractControl): ValidationErrors | null {
 export class RegisterPage implements OnDestroy {
   readonly auth = inject(AuthService);
   private readonly router = inject(Router);
-  private readonly route = inject(ActivatedRoute);
 
   readonly showPassword = signal(false);
   readonly error = signal<string | null>(null);
   readonly step = signal<'details' | 'verify'>('details');
   readonly devCode = signal<string | null>(null);
   readonly resendIn = signal(0);
+  readonly expiresIn = signal(0);
 
   private cooldown: ReturnType<typeof setInterval> | null = null;
 
@@ -220,6 +222,11 @@ export class RegisterPage implements OnDestroy {
     return this.form.controls.email.value.trim();
   }
 
+  countdown(): string {
+    const seconds = Math.max(0, this.expiresIn());
+    return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+  }
+
   sendCode(): void {
     this.error.set(null);
 
@@ -243,7 +250,7 @@ export class RegisterPage implements OnDestroy {
           this.step.set('verify');
           this.devCode.set(challenge.otp ?? null);
           this.code.reset('');
-          this.startCooldown(challenge.resendAfterSeconds);
+          this.startCooldown(challenge.resendAfterSeconds, challenge.expiresInSeconds);
         },
         error: (err: HttpErrorResponse) => this.showError(err, 'Could not send the verification code.')
       });
@@ -259,9 +266,7 @@ export class RegisterPage implements OnDestroy {
     this.auth.verifyRegistration(this.emailAddress(), this.code.value).subscribe({
       next: () => {
         this.stopCooldown();
-        const returnUrl = this.route.snapshot.queryParamMap.get('returnUrl');
-        const safeReturn = returnUrl && returnUrl.startsWith('/') ? returnUrl : null;
-        this.router.navigateByUrl(safeReturn ?? '/');
+        this.router.navigate(['/login'], { queryParams: { verified: 1, email: this.emailAddress() } });
       },
       error: (err: HttpErrorResponse) => this.showError(err, 'Could not verify that code.')
     });
@@ -273,6 +278,7 @@ export class RegisterPage implements OnDestroy {
     this.code.reset('');
     this.error.set(null);
     this.resendIn.set(0);
+    this.expiresIn.set(0);
     this.stopCooldown();
   }
 
@@ -280,14 +286,15 @@ export class RegisterPage implements OnDestroy {
     this.stopCooldown();
   }
 
-  private startCooldown(seconds: number): void {
+  private startCooldown(resendAfterSeconds: number, expiresAfterSeconds: number): void {
     this.stopCooldown();
-    this.resendIn.set(Math.max(0, seconds));
-    if (this.resendIn() === 0) return;
+    this.resendIn.set(Math.max(0, resendAfterSeconds));
+    this.expiresIn.set(Math.max(0, expiresAfterSeconds));
+    if (this.resendIn() === 0 && this.expiresIn() === 0) return;
     this.cooldown = setInterval(() => {
-      const next = this.resendIn() - 1;
-      this.resendIn.set(Math.max(0, next));
-      if (next <= 0) this.stopCooldown();
+      this.resendIn.update(value => Math.max(0, value - 1));
+      this.expiresIn.update(value => Math.max(0, value - 1));
+      if (this.resendIn() === 0 && this.expiresIn() === 0) this.stopCooldown();
     }, 1000);
   }
 

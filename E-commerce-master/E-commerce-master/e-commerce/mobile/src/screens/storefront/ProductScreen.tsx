@@ -297,7 +297,7 @@ export function ProductScreen() {
           Secure checkout · Cash on delivery, cards and mobile banking
         </AppText>
         <AppText variant="tiny" color={colors.muted}>
-          Dispatch from Mirpur, Dhaka · Easy returns within 7 days of delivery
+          Fast dispatch · Easy returns within 7 days of delivery
         </AppText>
       </View>
     </View>

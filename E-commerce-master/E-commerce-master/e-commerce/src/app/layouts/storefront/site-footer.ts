@@ -94,9 +94,6 @@ import { AssetUrlPipe } from '../../shared/pipes/asset-url.pipe';
             @if (settings()?.email) {
               <p class="flex items-center gap-2"><app-icon name="mail" [size]="14" class="text-gold-500" /> {{ settings()!.email }}</p>
             }
-            @if (settings()?.address) {
-              <p class="flex items-start gap-2"><app-icon name="map-pin" [size]="14" class="mt-0.5 text-gold-500" /> {{ settings()!.address }}</p>
-            }
           </div>
         </div>
       </div>

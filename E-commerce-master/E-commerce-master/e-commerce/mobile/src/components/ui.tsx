@@ -22,6 +22,7 @@ import { useRouter } from '../navigation/Router';
 import { useStoreFooter } from '../navigation/StoreFooterContext';
 import { maxContentWidth, colors, fonts, radius, shadow, spacing, statusColors, type } from '../theme';
 import { assetUrl } from '../format';
+import { Icon } from './icons';
 
 type TextVariant = keyof typeof type;
 
@@ -203,6 +204,8 @@ export function TextField({
   helper,
   style,
   inputStyle,
+  leftIcon,
+  right,
   ...props
 }: TextInputProps & {
   label?: string;
@@ -210,31 +213,68 @@ export function TextField({
   helper?: string | null;
   style?: StyleProp<ViewStyle>;
   inputStyle?: StyleProp<TextStyle>;
+  leftIcon?: React.ReactNode;
+  right?: React.ReactNode;
 }) {
   const [focused, setFocused] = useState(false);
+  const input = (
+    <TextInput
+      {...props}
+      onFocus={e => {
+        setFocused(true);
+        props.onFocus?.(e);
+      }}
+      onBlur={e => {
+        setFocused(false);
+        props.onBlur?.(e);
+      }}
+      placeholderTextColor={colors.faint}
+      selectionColor={colors.primary}
+      style={[
+        styles.input,
+        props.multiline ? { height: 104, paddingTop: spacing.md, textAlignVertical: 'top' } : null,
+        focused ? { borderColor: colors.primary } : null,
+        error ? { borderColor: colors.danger } : null,
+        inputStyle,
+      ]}
+    />
+  );
   return (
     <View style={[{ gap: 6 }, style]}>
       {label ? <AppText variant="label" color={colors.inkSoft}>{label}</AppText> : null}
-      <TextInput
-        {...props}
-        onFocus={e => {
-          setFocused(true);
-          props.onFocus?.(e);
-        }}
-        onBlur={e => {
-          setFocused(false);
-          props.onBlur?.(e);
-        }}
-        placeholderTextColor={colors.faint}
-        selectionColor={colors.primary}
-        style={[
-          styles.input,
-          props.multiline ? { height: 104, paddingTop: spacing.md, textAlignVertical: 'top' } : null,
-          focused ? { borderColor: colors.primary } : null,
-          error ? { borderColor: colors.danger } : null,
-          inputStyle,
-        ]}
-      />
+      {leftIcon || right ? (
+        <View
+          style={[
+            styles.inputRow,
+            focused ? { borderColor: colors.primary } : null,
+            error ? { borderColor: colors.danger } : null,
+            right ? { paddingRight: 4 } : null,
+          ]}
+        >
+          {leftIcon ? <View style={styles.inputLeftIcon}>{leftIcon}</View> : null}
+          <TextInput
+            {...props}
+            onFocus={e => {
+              setFocused(true);
+              props.onFocus?.(e);
+            }}
+            onBlur={e => {
+              setFocused(false);
+              props.onBlur?.(e);
+            }}
+            placeholderTextColor={colors.faint}
+            selectionColor={colors.primary}
+            style={[
+              styles.inputInline,
+              props.multiline ? { paddingTop: spacing.md, textAlignVertical: 'top' } : null,
+              inputStyle,
+            ]}
+          />
+          {right ? <View style={styles.inputRightIcon}>{right}</View> : null}
+        </View>
+      ) : (
+        input
+      )}
       {error ? (
         <AppText variant="tiny" color={colors.danger}>
           {error}
@@ -802,25 +842,56 @@ export function SearchInput({
   onSubmit,
   placeholder = 'Search products…',
   style,
+  inputRef,
+  autoFocus,
 }: {
   value: string;
   onChangeText: (value: string) => void;
   onSubmit?: () => void;
   placeholder?: string;
   style?: StyleProp<ViewStyle>;
+  inputRef?: React.Ref<React.ComponentRef<typeof TextInput>>;
+  autoFocus?: boolean;
 }) {
+  const [focused, setFocused] = useState(false);
   return (
-    <View style={[styles.searchBox, style]}>
+    <View style={[styles.searchBox, focused && styles.searchBoxFocused, style]}>
+      <Icon name="search" size={18} color={focused ? colors.primary : colors.muted} />
       <TextInput
+        ref={inputRef}
+        autoFocus={autoFocus}
         value={value}
         onChangeText={onChangeText}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         placeholder={placeholder}
         placeholderTextColor={colors.faint}
         returnKeyType="search"
         onSubmitEditing={onSubmit}
+        selectionColor={colors.primary}
         style={styles.searchInput}
       />
-      <Button label="Search" size="sm" variant="secondary" onPress={onSubmit} />
+      {value ? (
+        <Pressable
+          onPress={() => onChangeText('')}
+          accessibilityRole="button"
+          accessibilityLabel="Clear search"
+          hitSlop={8}
+          style={({ pressed }) => [styles.searchClear, pressed && { opacity: 0.6 }, cursorStyle]}
+        >
+          <Icon name="close" size={11} color={colors.muted} />
+        </Pressable>
+      ) : null}
+      {onSubmit ? (
+        <Pressable
+          onPress={onSubmit}
+          accessibilityRole="button"
+          accessibilityLabel="Search"
+          style={({ pressed }) => [styles.searchSubmit, pressed && { opacity: 0.85 }, cursorStyle]}
+        >
+          <Icon name="search" size={16} color={colors.white} />
+        </Pressable>
+      ) : null}
     </View>
   );
 }
@@ -852,8 +923,27 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     fontSize: 14,
     color: colors.ink,
-    ...(typeof document !== 'undefined' ? ({ outlineStyle: 'none' } as any) : {}),
   },
+  inputRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    minHeight: 44,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    paddingLeft: spacing.md,
+  },
+  inputInline: {
+    flex: 1,
+    minHeight: 42,
+    paddingVertical: 10,
+    paddingHorizontal: spacing.xs,
+    fontSize: 14,
+    color: colors.ink,
+  },
+  inputLeftIcon: { marginRight: spacing.sm, alignItems: 'center', justifyContent: 'center' },
+  inputRightIcon: { marginLeft: spacing.xs, alignItems: 'center', justifyContent: 'center' },
   select: {
     minHeight: 44,
     borderWidth: 1,
@@ -1003,16 +1093,39 @@ const styles = StyleSheet.create({
     borderRadius: radius.pill,
     borderWidth: 1,
     borderColor: colors.border,
-    paddingLeft: spacing.lg,
+    paddingLeft: 14,
     paddingRight: 4,
-    flex: 1,
+    height: 48,
+    flexGrow: 1,
+    flexShrink: 1,
+    flexBasis: 'auto',
     minWidth: 220,
+  },
+  searchBoxFocused: {
+    borderColor: colors.primary,
+    backgroundColor: colors.white,
   },
   searchInput: {
     flex: 1,
-    height: 44,
+    height: 46,
     fontSize: 14,
     color: colors.ink,
-    ...(typeof document !== 'undefined' ? ({ outlineStyle: 'none' } as any) : {}),
+    paddingVertical: 0,
+  },
+  searchClear: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    backgroundColor: colors.surfaceAlt,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  searchSubmit: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
+    backgroundColor: colors.ink,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

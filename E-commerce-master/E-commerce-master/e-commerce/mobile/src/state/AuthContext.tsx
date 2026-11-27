@@ -138,14 +138,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setBusy(true);
       try {
         const response = await authApi.verifyRegistration(email.trim(), code.trim());
-        await persistTokens(response.accessToken, response.refreshToken);
-        await persistUser(response.user);
+        // Activation ends at the sign-in page, so the session issued by the API is not persisted.
         return response.user;
       } finally {
         setBusy(false);
       }
     },
-    [persistTokens, persistUser],
+    [],
   );
 
   const logout = useCallback(async () => {

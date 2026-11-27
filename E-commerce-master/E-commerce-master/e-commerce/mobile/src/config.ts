@@ -3,7 +3,7 @@ import { Platform } from 'react-native';
 declare const __DEV__: boolean;
 
 function webApiBase(): string {
-  // if (typeof window === 'undefined') return 'http://192.168.68.106:45455/api';
+  // if (typeof window === 'undefined') return 'http://192.168.0.101:45455/api';
   if (typeof window === 'undefined') return 'http://118.179.41.2:9876/api';
 
   const override = (window as any).__SAFWAN_API_URL__;
@@ -16,7 +16,7 @@ function webApiBase(): string {
 }
 
 export const API_BASE_URL: string =
-  // Platform.OS === 'web' ? webApiBase() : 'http://192.168.68.106:45455/api';
+  // Platform.OS === 'web' ? webApiBase() : 'http://192.168.0.101:45455/api';
   Platform.OS === 'web' ? webApiBase() : 'http://118.179.41.2:9876/api';
 
 

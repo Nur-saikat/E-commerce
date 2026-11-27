@@ -18,6 +18,13 @@ import { AuthShell } from './auth-shell';
       headline="Your edit, always where you left it."
       blurb="Sign in to pick up where you left off — your bag, favourites and order history are waiting."
     >
+      @if (justVerified()) {
+        <div class="mb-4 flex items-start gap-2.5 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-900">
+          <app-icon name="check-circle" [size]="16" class="mt-0.5 shrink-0" />
+          <span>Your email is verified. Sign in with your new password to continue.</span>
+        </div>
+      }
+
       @if (error()) {
         <div class="mb-4 flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">
           <app-icon name="alert-circle" [size]="16" class="mt-0.5 shrink-0" />
@@ -91,9 +98,13 @@ export class LoginPage {
 
   readonly showPassword = signal(false);
   readonly error = signal<string | null>(null);
+  readonly justVerified = signal(this.route.snapshot.queryParamMap.get('verified') === '1');
 
   readonly form = new FormGroup({
-    email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
+    email: new FormControl(this.route.snapshot.queryParamMap.get('email') ?? '', {
+      nonNullable: true,
+      validators: [Validators.required, Validators.email]
+    }),
     password: new FormControl('', { nonNullable: true, validators: [Validators.required] })
   });
 

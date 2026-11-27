@@ -74,13 +74,10 @@ export class AuthService {
 
   verifyRegistration(email: string, code: string): Observable<AuthResponse> {
     this.loading.set(true);
-    return this.api.post<AuthResponse>('auth/register/verify', { email, code }).pipe(
-      tap((res) => {
-        this.persist(res);
-        this.cart.mergeGuestCart();
-      }),
-      finalize(() => this.loading.set(false))
-    );
+    // Activation ends at the sign-in page, so the session issued by the API is not persisted.
+    return this.api
+      .post<AuthResponse>('auth/register/verify', { email, code })
+      .pipe(finalize(() => this.loading.set(false)));
   }
   refresh(): Observable<AuthResponse> {
     const token = this.refreshToken();

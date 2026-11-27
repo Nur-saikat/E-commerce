@@ -25,6 +25,17 @@ interface KeyValueRow {
   value: string;
 }
 
+interface MenuRow {
+  item: MenuItem;
+  index: number;
+  depth: number;
+}
+
+interface MenuParentOption {
+  id: string;
+  label: string;
+}
+
 interface PermissionGroup {
   group: string;
   items: Permission[];
@@ -207,25 +218,59 @@ interface PermissionGroup {
           <section class="admin-card space-y-4">
             <div class="flex items-center justify-between">
               <div>
-                <h3 class="text-sm font-semibold text-ink-900">Footer menu</h3>
-                <p class="text-xs text-ink-400">Quick links rendered in the storefront footer.</p>
+                <h3 class="text-sm font-semibold text-ink-900">Main menu</h3>
+                <p class="text-xs text-ink-400">Shown in the storefront header. Items with sub-items open a dropdown; unchecked items stay hidden.</p>
               </div>
               <button type="button" class="btn-outline btn-sm" (click)="addMenu()">
-                <app-icon name="plus" [size]="14" /> Add link
+                <app-icon name="plus" [size]="14" /> Add item
               </button>
             </div>
-            @for (item of menuItems(); track $index; let index = $index) {
-              <div class="grid gap-2 sm:grid-cols-[1fr_1.4fr_90px_auto]">
-                <input class="input" placeholder="Label" [value]="item.label" (input)="updateMenu(index, 'label', $event)" />
-                <input class="input" placeholder="/about" [value]="item.url" (input)="updateMenu(index, 'url', $event)" />
-                <input class="input" type="number" placeholder="Order" [value]="item.sortOrder" (input)="updateMenuNumber(index, $event)" />
-                <button type="button" class="rounded-lg border border-ink-200 px-3 text-ink-500 hover:border-danger hover:text-danger" (click)="removeMenu(index)" aria-label="Remove link">
-                  <app-icon name="trash" [size]="14" />
-                </button>
+            @for (row of menuRows(); track row.item.id) {
+              <div class="space-y-2 rounded-xl border border-ink-100 p-2.5" [style.marginLeft.px]="row.depth * 18">
+                <div class="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)_170px_80px]">
+                  <input class="input" placeholder="Label" [value]="row.item.label" (input)="updateMenu(row.index, 'label', $event)" />
+                  <input class="input" placeholder="/products?sort=newest" [value]="row.item.url" (input)="updateMenu(row.index, 'url', $event)" />
+                  <select class="input" (change)="updateMenuParent(row.index, $event)">
+                    <option value="" [selected]="!row.item.parentId">Top level</option>
+                    @for (option of parentOptions(row.item); track option.id) {
+                      <option [value]="option.id" [selected]="option.id === row.item.parentId">{{ option.label }}</option>
+                    }
+                  </select>
+                  <input class="input" type="number" min="0" placeholder="Order" [value]="row.item.sortOrder" (input)="updateMenuNumber(row.index, $event)" />
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label class="flex cursor-pointer items-center gap-2 text-xs font-medium text-ink-600">
+                    <input type="checkbox" class="h-4 w-4" [checked]="row.item.isActive !== false" (change)="toggleMenuActive(row.index)" />
+                    Active
+                  </label>
+                  <div class="flex items-center gap-1">
+                    <button
+                      type="button"
+                      class="flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium text-ink-500 transition hover:bg-ink-50"
+                      (click)="addMenu(row.item.id ?? null)"
+                    >
+                      <app-icon name="plus" [size]="12" /> Sub-item
+                    </button>
+                    <button
+                      type="button"
+                      class="rounded-lg border border-ink-200 p-1.5 text-ink-400 transition hover:border-danger hover:text-danger"
+                      (click)="removeMenu(row.index)"
+                      aria-label="Remove menu item"
+                    >
+                      <app-icon name="trash" [size]="13" />
+                    </button>
+                  </div>
+                </div>
               </div>
             } @empty {
-              <p class="text-xs text-ink-400">No custom footer links.</p>
+              <p class="text-xs text-ink-400">No menu items yet. The storefront falls back to the category navigation.</p>
             }
+            <p class="text-[11px] leading-relaxed text-ink-400">
+              Leave the URL empty for a parent that only groups sub-items. Lower order numbers appear first. Removing a parent also removes its sub-items.
+            </p>
+          </section>
+
+          <section class="admin-card space-y-4">
             <div class="grid gap-4 md:grid-cols-2">
               <div>
                 <label class="label" for="footerAbout">Footer about</label>
@@ -440,6 +485,39 @@ export class AdminSettings implements OnInit {
     { key: 'youtube', value: '' }
   ]);
   readonly menuItems = signal<MenuItem[]>([]);
+  readonly menuRows = computed<MenuRow[]>(() => {
+    const items = this.menuItems();
+    const ids = new Set(items.map((item) => item.id));
+    const roots: MenuRow[] = [];
+    const children = new Map<string, MenuRow[]>();
+
+    items.forEach((item, index) => {
+      const row: MenuRow = { item, index, depth: 0 };
+      const parentId = item.parentId && ids.has(item.parentId) ? item.parentId : null;
+      if (parentId) {
+        const list = children.get(parentId) ?? [];
+        list.push(row);
+        children.set(parentId, list);
+      } else {
+        roots.push(row);
+      }
+    });
+
+    const byOrder = (a: MenuRow, b: MenuRow): number =>
+      (a.item.sortOrder ?? 0) - (b.item.sortOrder ?? 0) || a.item.label.localeCompare(b.item.label);
+
+    const rows: MenuRow[] = [];
+    const seen = new Set<string>();
+    const walk = (row: MenuRow, depth: number): void => {
+      const id = row.item.id ?? `row-${row.index}`;
+      if (seen.has(id)) return;
+      seen.add(id);
+      rows.push({ ...row, depth });
+      (children.get(id) ?? []).sort(byOrder).forEach((child) => walk(child, depth + 1));
+    };
+    roots.sort(byOrder).forEach((root) => walk(root, 0));
+    return rows;
+  });
 
   readonly shippingMethods = signal<ShippingMethod[]>([]);
   readonly shippingOpen = signal(false);
@@ -563,8 +641,16 @@ export class AdminSettings implements OnInit {
     this.socials.update((rows) => rows.map((row) => (row.key === key ? { ...row, value } : row)));
   }
 
-  addMenu(): void {
-    this.menuItems.update((items) => [...items, { label: '', url: '', sortOrder: items.length + 1 }]);
+  addMenu(parentId: string | null = null): void {
+    const item: MenuItem = {
+      id: `menu-${Math.random().toString(36).slice(2, 10)}`,
+      parentId,
+      label: '',
+      url: '',
+      sortOrder: this.menuItems().length + 1,
+      isActive: true
+    };
+    this.menuItems.update((items) => [...items, item]);
   }
 
   updateMenu(index: number, field: 'label' | 'url', event: Event): void {
@@ -577,8 +663,66 @@ export class AdminSettings implements OnInit {
     this.menuItems.update((items) => items.map((item, i) => (i === index ? { ...item, sortOrder: value } : item)));
   }
 
+  updateMenuParent(index: number, event: Event): void {
+    const parentId = (event.target as HTMLSelectElement).value || null;
+    const target = this.menuItems()[index];
+    if (!target?.id) return;
+    if (parentId && this.blockedParents(target).has(parentId)) return;
+    this.menuItems.update((items) => items.map((item, i) => (i === index ? { ...item, parentId } : item)));
+  }
+
+  toggleMenuActive(index: number): void {
+    this.menuItems.update((items) =>
+      items.map((item, i) => (i === index ? { ...item, isActive: !(item.isActive !== false) } : item))
+    );
+  }
+
   removeMenu(index: number): void {
-    this.menuItems.update((items) => items.filter((_, i) => i !== index));
+    this.menuItems.update((items) => {
+      const target = items[index];
+      if (!target?.id) return items.filter((_, i) => i !== index);
+      const removed = new Set<string>([target.id]);
+      let changed = true;
+      while (changed) {
+        changed = false;
+        for (const item of items) {
+          if (item.id && item.parentId && removed.has(item.parentId) && !removed.has(item.id)) {
+            removed.add(item.id);
+            changed = true;
+          }
+        }
+      }
+      return items.filter((item) => !item.id || !removed.has(item.id));
+    });
+  }
+
+  parentOptions(item: MenuItem): MenuParentOption[] {
+    if (!item.id) return [];
+    const blocked = this.blockedParents(item);
+    return this.menuRows()
+      .filter((row) => row.item.id && !blocked.has(row.item.id))
+      .map((row) => ({
+        id: row.item.id as string,
+        label: `${'— '.repeat(row.depth)}${row.item.label.trim() || 'Untitled item'}`
+      }));
+  }
+
+  private blockedParents(item: MenuItem): Set<string> {
+    const blocked = new Set<string>();
+    if (!item.id) return blocked;
+    blocked.add(item.id);
+    const items = this.menuItems();
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const entry of items) {
+        if (entry.id && entry.parentId && blocked.has(entry.parentId) && !blocked.has(entry.id)) {
+          blocked.add(entry.id);
+          changed = true;
+        }
+      }
+    }
+    return blocked;
   }
 
   saveSettings(): void {
@@ -621,7 +765,9 @@ export class AdminSettings implements OnInit {
       socialLinks,
       footerAbout: value.footerAbout.trim() || null,
       copyrightText: value.copyrightText.trim() || null,
-      menuItems: this.menuItems().filter((item) => item.label.trim() && item.url.trim())
+      menuItems: this.menuItems()
+        .filter((item) => item.label.trim())
+        .map((item) => ({ ...item, label: item.label.trim(), url: item.url.trim() }))
     };
     this.saving.set(true);
     this.admin.updateSettings(request).subscribe({
@@ -808,6 +954,13 @@ export class AdminSettings implements OnInit {
     this.socials.update((rows) =>
       rows.map((row) => ({ key: row.key, value: settings.socialLinks?.[row.key] ?? '' }))
     );
-    this.menuItems.set((settings.menuItems ?? []).map((item) => ({ ...item })));
+    this.menuItems.set(
+      (settings.menuItems ?? []).map((item, index) => ({
+        ...item,
+        id: item.id || `menu-${index + 1}`,
+        parentId: item.parentId ?? null,
+        isActive: item.isActive !== false
+      }))
+    );
   }
 }

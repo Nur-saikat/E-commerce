@@ -1,4 +1,4 @@
-import { Component, DOCUMENT, OnDestroy, OnInit, effect, inject, signal } from '@angular/core';
+import { Component, DOCUMENT, OnDestroy, OnInit, computed, effect, inject, signal } from '@angular/core';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { NavigationStart, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { Subject, catchError, debounceTime, distinctUntilChanged, filter, of, switchMap, takeUntil } from 'rxjs';
@@ -12,11 +12,12 @@ import { Category, SearchSuggestion } from '../../core/models/api.models';
 import { Icon } from '../../shared/components/icon/icon';
 import { AssetUrlPipe } from '../../shared/pipes/asset-url.pipe';
 import { MoneyPipe } from '../../shared/pipes/money.pipe';
+import { MenuNav, buildMenuTree } from './menu-nav';
 
 @Component({
   selector: 'app-site-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, ReactiveFormsModule, Icon, AssetUrlPipe, MoneyPipe],
+  imports: [RouterLink, RouterLinkActive, ReactiveFormsModule, Icon, AssetUrlPipe, MoneyPipe, MenuNav],
   template: `
     <div class="bg-ink-950 px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-cream/80">
       <span class="inline-flex items-center gap-2">
@@ -52,21 +53,25 @@ import { MoneyPipe } from '../../shared/pipes/money.pipe';
         </div>
 
         <nav class="hidden items-center gap-7 lg:flex" aria-label="Primary">
-          <a routerLink="/products" routerLinkActive="text-ink-950 after:w-full" class="link-underline relative py-1 text-sm font-medium text-ink-700 after:bg-gold-500">
-            Shop all
-          </a>
-          @for (category of categories().slice(0, 5); track category.id) {
-            <a
-              [routerLink]="['/category', category.slug]"
-              routerLinkActive="text-ink-950 after:w-full"
-              class="link-underline relative py-1 text-sm font-medium text-ink-700 after:bg-gold-500"
-            >
-              {{ category.name }}
+          @if (menuTree().length) {
+            <app-menu-nav [items]="menuTree()" variant="desktop" />
+          } @else {
+            <a routerLink="/products" routerLinkActive="text-ink-950 after:w-full" class="link-underline relative py-1 text-sm font-medium text-ink-700 after:bg-gold-500">
+              Shop all
+            </a>
+            @for (category of categories().slice(0, 5); track category.id) {
+              <a
+                [routerLink]="['/category', category.slug]"
+                routerLinkActive="text-ink-950 after:w-full"
+                class="link-underline relative py-1 text-sm font-medium text-ink-700 after:bg-gold-500"
+              >
+                {{ category.name }}
+              </a>
+            }
+            <a routerLink="/products" [queryParams]="{ onSale: true }" class="link-underline relative py-1 text-sm font-medium text-danger after:bg-danger">
+              Sale
             </a>
           }
-          <a routerLink="/products" [queryParams]="{ onSale: true }" class="link-underline relative py-1 text-sm font-medium text-danger after:bg-danger">
-            Sale
-          </a>
         </nav>
 
         <div class="flex items-center gap-0.5 sm:gap-1">
@@ -256,13 +261,19 @@ import { MoneyPipe } from '../../shared/pipes/money.pipe';
             </button>
           </div>
           <nav class="mt-6 space-y-1" aria-label="Mobile">
-            <a routerLink="/products" (click)="mobileOpen.set(false)" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink-800 hover:bg-white">Shop all</a>
+            @if (menuTree().length) {
+              <app-menu-nav [items]="menuTree()" variant="mobile" />
+            } @else {
+              <a routerLink="/products" (click)="mobileOpen.set(false)" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-ink-800 hover:bg-white">Shop all</a>
+            }
             @for (category of categories(); track category.id) {
               <a [routerLink]="['/category', category.slug]" (click)="mobileOpen.set(false)" class="block rounded-xl px-3 py-2.5 text-sm text-ink-700 hover:bg-white">
                 {{ category.name }}
               </a>
             }
-            <a routerLink="/products" [queryParams]="{ onSale: true }" (click)="mobileOpen.set(false)" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-danger hover:bg-white">Sale</a>
+            @if (!menuTree().length) {
+              <a routerLink="/products" [queryParams]="{ onSale: true }" (click)="mobileOpen.set(false)" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-danger hover:bg-white">Sale</a>
+            }
             <a routerLink="/wishlist" (click)="mobileOpen.set(false)" class="block rounded-xl px-3 py-2.5 text-sm text-ink-700 hover:bg-white">Wishlist</a>
             <a routerLink="/track-order" (click)="mobileOpen.set(false)" class="block rounded-xl px-3 py-2.5 text-sm text-ink-700 hover:bg-white">Track your order</a>
           </nav>
@@ -307,6 +318,7 @@ export class SiteHeader implements OnInit, OnDestroy {
   private readonly toast = inject(ToastService);
 
   readonly settings = this.content.settings;
+  readonly menuTree = computed(() => buildMenuTree(this.settings()?.menuItems));
   readonly categories = signal<Category[]>([]);
   readonly suggestions = signal<SearchSuggestion | null>(null);
   readonly mobileOpen = signal(false);

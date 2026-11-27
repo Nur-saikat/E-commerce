@@ -21,6 +21,10 @@ using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// One-time codes may only be echoed back in local development, never in shipped builds.
+if (!builder.Environment.IsDevelopment())
+    builder.Configuration["App:ExposeOtp"] = "false";
+
 builder.Services.AddApplication();
 builder.Services.AddInfrastructure(builder.Configuration);
 

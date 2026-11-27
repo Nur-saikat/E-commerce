@@ -590,11 +590,11 @@ public class DatabaseSeeder
             CopyrightText = $"© {DateTime.UtcNow.Year} Safwan. All rights reserved.",
             MenuItems = new List<MenuItem>
             {
-                new() { Label = "Shop", Url = "/products", SortOrder = 1 },
-                new() { Label = "New Arrivals", Url = "/products?sort=newest", SortOrder = 2 },
-                new() { Label = "Sale", Url = "/products?onSale=true", SortOrder = 3 },
-                new() { Label = "About", Url = "/about", SortOrder = 4 },
-                new() { Label = "Contact", Url = "/contact", SortOrder = 5 }
+                new() { Id = "menu-shop", Label = "Shop", Url = "/products", SortOrder = 1 },
+                new() { Id = "menu-new", Label = "New Arrivals", Url = "/products?sort=newest", SortOrder = 2 },
+                new() { Id = "menu-sale", Label = "Sale", Url = "/products?onSale=true", SortOrder = 3 },
+                new() { Id = "menu-about", Label = "About", Url = "/about", SortOrder = 4 },
+                new() { Id = "menu-contact", Label = "Contact", Url = "/contact", SortOrder = 5 }
             }
         };
         await collection.InsertOneAsync(settings, cancellationToken: ct);

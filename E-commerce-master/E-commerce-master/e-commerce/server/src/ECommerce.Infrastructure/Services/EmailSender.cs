@@ -22,13 +22,17 @@ public class EmailSender : IEmailSender
     {
         if (string.IsNullOrWhiteSpace(_options.SmtpHost))
         {
-            _logger.LogInformation("[Email disabled] To: {To} | Subject: {Subject}\n{Body}", to, subject, htmlBody);
+            _logger.LogWarning("[Email disabled: Email:SmtpHost is not configured] To: {To} | Subject: {Subject}\n{Body}", to, subject, htmlBody);
             return;
         }
 
+        var fromAddress = string.IsNullOrWhiteSpace(_options.FromEmail) ? _options.SmtpUser : _options.FromEmail;
+        if (string.IsNullOrWhiteSpace(fromAddress))
+            throw new InvalidOperationException("Email sender address is not configured. Set Email:FromEmail or Email:SmtpUser.");
+
         using var message = new MailMessage
         {
-            From = new MailAddress(_options.FromEmail, _options.FromName),
+            From = new MailAddress(fromAddress, string.IsNullOrWhiteSpace(_options.FromName) ? "Safwan Shop" : _options.FromName),
             Subject = subject,
             Body = htmlBody,
             IsBodyHtml = true
@@ -37,7 +41,9 @@ public class EmailSender : IEmailSender
 
         using var client = new SmtpClient(_options.SmtpHost, _options.SmtpPort)
         {
-            EnableSsl = _options.EnableSsl
+            EnableSsl = _options.EnableSsl,
+            DeliveryMethod = SmtpDeliveryMethod.Network,
+            Timeout = 20_000
         };
         if (!string.IsNullOrWhiteSpace(_options.SmtpUser))
             client.Credentials = new NetworkCredential(_options.SmtpUser, _options.SmtpPassword);

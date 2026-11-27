@@ -28,9 +28,15 @@
       button {
         font-family: inherit;
       }
-      *:focus-visible {
+      a:focus-visible,
+      button:focus-visible,
+      [role='button']:focus-visible,
+      [role='link']:focus-visible {
         outline: 2px solid #0f766e;
         outline-offset: 2px;
+      }
+      input[placeholder*="Search"]:focus-visible {
+        outline: none;
       }
     </style>
   </head>

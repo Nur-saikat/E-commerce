@@ -522,6 +522,8 @@ public class CatalogService
             IsActive = request.IsActive,
             SeoTitle = request.SeoTitle,
             SeoDescription = request.SeoDescription,
+            Barcode = request.Barcode,
+            BarcodeType = Enum.TryParse<BarcodeType>(request.BarcodeType, true, out var bt) ? bt : BarcodeType.Code128,
             CreatedBy = userId
         };
         await _uow.Products.AddAsync(product, ct);
@@ -593,6 +595,8 @@ public class CatalogService
         product.IsActive = request.IsActive;
         product.SeoTitle = request.SeoTitle;
         product.SeoDescription = request.SeoDescription;
+        product.Barcode = request.Barcode;
+        product.BarcodeType = Enum.TryParse<BarcodeType>(request.BarcodeType, true, out var bt) ? bt : BarcodeType.Code128;
         product.UpdatedAt = DateTime.UtcNow;
         product.UpdatedBy = userId;
         await _uow.Products.UpdateAsync(product, ct);
@@ -673,7 +677,9 @@ public class CatalogService
             Price = v.Price,
             Stock = v.Stock,
             Attributes = v.Attributes ?? new(),
-            ImageUrl = v.ImageUrl
+            ImageUrl = v.ImageUrl,
+            Barcode = v.Barcode,
+            BarcodeType = Enum.TryParse<BarcodeType>(v.BarcodeType, true, out var bt) ? bt : BarcodeType.Code128
         }).ToList();
 
     private static string? CleanImageUrl(string? url) => string.IsNullOrWhiteSpace(url) ? null : url.Trim();

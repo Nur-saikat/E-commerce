@@ -1,10 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "dpOhdHgchs8=",
+  "dgSpecHash": "CM1lfqXqSJQ=",
   "success": true,
-  "projectFilePath": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\ECommerce.Domain.csproj",
+  "projectFilePath": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\ECommerce.Domain.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\SAIKAT\\.nuget\\packages\\mongodb.bson\\3.13.0\\mongodb.bson.3.13.0.nupkg.sha512"
+    "D:\\.nuget\\packages\\mongodb.bson\\3.13.0\\mongodb.bson.3.13.0.nupkg.sha512"
   ],
   "logs": []
 }

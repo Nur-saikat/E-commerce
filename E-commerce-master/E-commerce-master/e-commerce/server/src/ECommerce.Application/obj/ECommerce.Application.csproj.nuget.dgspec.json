@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\ECommerce.Application.csproj": {}
+    "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\ECommerce.Application.csproj": {}
   },
   "projects": {
-    "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\ECommerce.Application.csproj": {
+    "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\ECommerce.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\ECommerce.Application.csproj",
+        "projectUniqueName": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\ECommerce.Application.csproj",
         "projectName": "ECommerce.Application",
-        "projectPath": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\ECommerce.Application.csproj",
-        "packagesPath": "C:\\Users\\SAIKAT\\.nuget\\packages\\",
-        "outputPath": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\obj\\",
+        "projectPath": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\ECommerce.Application.csproj",
+        "packagesPath": "D:\\.nuget\\packages",
+        "outputPath": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\SAIKAT\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Administrator\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,6 +26,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -33,11 +34,11 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\ECommerce.Domain.csproj": {
-                "projectPath": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\ECommerce.Domain.csproj"
+              "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\ECommerce.Domain.csproj": {
+                "projectPath": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\ECommerce.Domain.csproj"
               },
-              "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Shared\\ECommerce.Shared.csproj": {
-                "projectPath": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Shared\\ECommerce.Shared.csproj"
+              "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Shared\\ECommerce.Shared.csproj": {
+                "projectPath": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Shared\\ECommerce.Shared.csproj"
               }
             }
           }
@@ -374,20 +375,20 @@
         }
       }
     },
-    "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\ECommerce.Domain.csproj": {
+    "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\ECommerce.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\ECommerce.Domain.csproj",
+        "projectUniqueName": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\ECommerce.Domain.csproj",
         "projectName": "ECommerce.Domain",
-        "projectPath": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\ECommerce.Domain.csproj",
-        "packagesPath": "C:\\Users\\SAIKAT\\.nuget\\packages\\",
-        "outputPath": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\obj\\",
+        "projectPath": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\ECommerce.Domain.csproj",
+        "packagesPath": "D:\\.nuget\\packages",
+        "outputPath": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\SAIKAT\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Administrator\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -396,6 +397,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -721,20 +723,20 @@
         }
       }
     },
-    "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Shared\\ECommerce.Shared.csproj": {
+    "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Shared\\ECommerce.Shared.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Shared\\ECommerce.Shared.csproj",
+        "projectUniqueName": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Shared\\ECommerce.Shared.csproj",
         "projectName": "ECommerce.Shared",
-        "projectPath": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Shared\\ECommerce.Shared.csproj",
-        "packagesPath": "C:\\Users\\SAIKAT\\.nuget\\packages\\",
-        "outputPath": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Shared\\obj\\",
+        "projectPath": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Shared\\ECommerce.Shared.csproj",
+        "packagesPath": "D:\\.nuget\\packages",
+        "outputPath": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Shared\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\SAIKAT\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Administrator\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -743,6 +745,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {

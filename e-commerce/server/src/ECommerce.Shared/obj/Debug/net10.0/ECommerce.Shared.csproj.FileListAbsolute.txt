@@ -10,3 +10,16 @@ F:\Angular\E-commerce\e-commerce\server\src\ECommerce.Shared\obj\Debug\net10.0\r
 F:\Angular\E-commerce\e-commerce\server\src\ECommerce.Shared\obj\Debug\net10.0\ECommerce.Shared.pdb
 F:\Angular\E-commerce\e-commerce\server\src\ECommerce.Shared\obj\Debug\net10.0\ref\ECommerce.Shared.dll
 F:\Angular\E-commerce\e-commerce\server\src\ECommerce.Shared\obj\Debug\net10.0\ECommerce.Shared.sourcelink.json
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Shared\bin\Debug\net10.0\ECommerce.Shared.deps.json
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Shared\bin\Debug\net10.0\ECommerce.Shared.dll
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Shared\bin\Debug\net10.0\ECommerce.Shared.pdb
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Shared\obj\Debug\net10.0\ECommerce.Shared.GeneratedMSBuildEditorConfig.editorconfig
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Shared\obj\Debug\net10.0\ECommerce.Shared.AssemblyInfoInputs.cache
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Shared\obj\Debug\net10.0\ECommerce.Shared.AssemblyInfo.cs
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Shared\obj\Debug\net10.0\ECommerce.Shared.csproj.CoreCompileInputs.cache
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Shared\obj\Debug\net10.0\ECommerce.Shared.sourcelink.json
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Shared\obj\Debug\net10.0\ECommerce.Shared.dll
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Shared\obj\Debug\net10.0\refint\ECommerce.Shared.dll
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Shared\obj\Debug\net10.0\ECommerce.Shared.pdb
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Shared\obj\Debug\net10.0\ref\ECommerce.Shared.dll
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Shared\obj\Debug\net10.0\ECommerc.9DC1EF1B.Up2Date

@@ -327,7 +327,9 @@ export class AdminProducts implements OnInit {
         price: variant.price,
         stock: variant.stock,
         attributes: variant.attributes,
-        imageUrl: variant.imageUrl
+        imageUrl: variant.imageUrl,
+        barcode: variant.barcode,
+        barcodeType: variant.barcodeType || 'Code128'
       })),
       tags: detail.tags,
       isFeatured: detail.isFeatured,

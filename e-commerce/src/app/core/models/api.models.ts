@@ -141,6 +141,9 @@ export interface ProductVariant {
   stock: number;
   attributes: Record<string, string>;
   imageUrl?: string | null;
+  barcode?: string | null;
+  barcodeType: string;
+  barcodePrintHistory: BarcodePrintHistory[];
 }
 
 export interface ProductSummary {
@@ -166,6 +169,8 @@ export interface ProductSummary {
   brandName?: string | null;
   tags: string[];
   createdAt: string;
+  barcode?: string | null;
+  barcodeType: string;
 }
 
 export interface ProductDetail extends ProductSummary {
@@ -180,6 +185,7 @@ export interface ProductDetail extends ProductSummary {
   seoTitle?: string | null;
   seoDescription?: string | null;
   updatedAt?: string | null;
+  barcodePrintHistory: BarcodePrintHistory[];
 }
 
 export interface ProductRequest {
@@ -203,6 +209,8 @@ export interface ProductRequest {
   isActive: boolean;
   seoTitle?: string | null;
   seoDescription?: string | null;
+  barcode?: string | null;
+  barcodeType?: string;
 }
 
 export interface ProductVariantRequest {
@@ -213,6 +221,8 @@ export interface ProductVariantRequest {
   stock: number;
   attributes: Record<string, string>;
   imageUrl?: string | null;
+  barcode?: string | null;
+  barcodeType?: string;
 }
 
 export interface ProductQuery {
@@ -1022,4 +1032,56 @@ export interface TestimonialRequest {
   quote: string;
   isActive: boolean;
   sortOrder: number;
+}
+
+// Barcode-related interfaces
+export interface BarcodePrintHistory {
+  id: string;
+  printedAt: string;
+  quantity: number;
+  printedBy?: string | null;
+  notes?: string | null;
+}
+
+export interface GenerateBarcodeRequest {
+  barcodeType: string;
+  autoGenerate: boolean;
+}
+
+export interface GenerateBarcodeResponse {
+  barcode: string;
+  barcodeType: string;
+  barcodeImageUrl: string;
+}
+
+export interface BarcodeImageResponse {
+  barcode: string;
+  barcodeType: string;
+  barcodeImageUrl: string;
+}
+
+export interface PrintBarcodeRequest {
+  quantity: number;
+  notes?: string | null;
+  includeVariants: boolean;
+}
+
+export interface PrintBarcodeResponse {
+  pdfUrl: string;
+  totalLabels: number;
+}
+
+export interface ScanBarcodeRequest {
+  barcode: string;
+}
+
+export interface ScanBarcodeResponse {
+  productId: string;
+  productName: string;
+  sku: string;
+  price: number;
+  stock: number;
+  variantId?: string | null;
+  variantName?: string | null;
+  thumbnailUrl?: string | null;
 }

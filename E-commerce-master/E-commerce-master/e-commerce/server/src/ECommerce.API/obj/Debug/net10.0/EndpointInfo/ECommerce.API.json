@@ -5763,6 +5763,14 @@
       "MenuItemDto": {
         "type": "object",
         "properties": {
+          "id": {
+            "type": "string",
+            "nullable": true
+          },
+          "parentId": {
+            "type": "string",
+            "nullable": true
+          },
           "label": {
             "type": "string",
             "nullable": true
@@ -5774,6 +5782,9 @@
           "sortOrder": {
             "type": "integer",
             "format": "int32"
+          },
+          "isActive": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false

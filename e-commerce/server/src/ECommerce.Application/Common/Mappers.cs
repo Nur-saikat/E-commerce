@@ -80,7 +80,9 @@ public static class Mappers
         BrandId = p.BrandId.Id(),
         BrandName = brandName,
         Tags = p.Tags,
-        CreatedAt = p.CreatedAt
+        CreatedAt = p.CreatedAt,
+        Barcode = p.Barcode,
+        BarcodeType = p.BarcodeType.ToString()
     };
 
     public static ProductDetailDto ToDetail(this Product p, string? categoryName = null, string? brandName = null) => new()
@@ -119,12 +121,32 @@ public static class Mappers
             Price = v.Price,
             Stock = v.Stock,
             Attributes = v.Attributes,
-            ImageUrl = v.ImageUrl
+            ImageUrl = v.ImageUrl,
+            Barcode = v.Barcode,
+            BarcodeType = v.BarcodeType.ToString(),
+            BarcodePrintHistory = v.BarcodePrintHistory.Select(h => new BarcodePrintHistoryDto
+            {
+                Id = h.Id.ToString(),
+                PrintedAt = h.PrintedAt,
+                Quantity = h.Quantity,
+                PrintedBy = h.PrintedBy,
+                Notes = h.Notes
+            }).ToList()
         }).ToList(),
         LowStockThreshold = p.LowStockThreshold,
         SeoTitle = p.SeoTitle,
         SeoDescription = p.SeoDescription,
-        UpdatedAt = p.UpdatedAt
+        UpdatedAt = p.UpdatedAt,
+        Barcode = p.Barcode,
+        BarcodeType = p.BarcodeType.ToString(),
+        BarcodePrintHistory = p.BarcodePrintHistory.Select(h => new BarcodePrintHistoryDto
+        {
+            Id = h.Id.ToString(),
+            PrintedAt = h.PrintedAt,
+            Quantity = h.Quantity,
+            PrintedBy = h.PrintedBy,
+            Notes = h.Notes
+        }).ToList()
     };
 
     public static ReviewDto ToDto(this ProductReview r, string? productName = null) => new()

@@ -37,4 +37,20 @@ public interface IUnitOfWork
     IMongoRepository<VoucherTransaction> VoucherTransactions { get; }
     IMongoRepository<ReturnRequest> ReturnRequests { get; }
     IMongoRepository<RegistrationOtp> RegistrationOtps { get; }
+
+    // Barcode-specific methods
+    Task<Product?> GetByBarcodeAsync(string barcode, CancellationToken ct = default);
+    Task<VariantBarcodeInfo?> GetVariantByBarcodeAsync(string barcode, CancellationToken ct = default);
+}
+
+public class VariantBarcodeInfo
+{
+    public string ProductId { get; set; } = string.Empty;
+    public string ProductName { get; set; } = string.Empty;
+    public string VariantId { get; set; } = string.Empty;
+    public string VariantName { get; set; } = string.Empty;
+    public string Sku { get; set; } = string.Empty;
+    public decimal Price { get; set; }
+    public int Stock { get; set; }
+    public string? ThumbnailUrl { get; set; }
 }

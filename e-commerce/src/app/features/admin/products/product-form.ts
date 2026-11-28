@@ -14,6 +14,7 @@ import { CatalogService } from '../../../core/services/catalog.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { Icon } from '../../../shared/components/icon/icon';
 import { AssetUrlPipe } from '../../../shared/pipes/asset-url.pipe';
+import { ProductBarcodes } from './product-barcodes';
 
 interface SpecRow {
   key: string;
@@ -28,12 +29,14 @@ interface VariantRow {
   stock: number;
   attributesText: string;
   imageUrl: string;
+  barcode?: string;
+  barcodeType?: string;
 }
 
 @Component({
   selector: 'app-product-form',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink, Icon, AssetUrlPipe],
+  imports: [ReactiveFormsModule, RouterLink, Icon, AssetUrlPipe, ProductBarcodes],
   template: `
     <div class="mx-auto max-w-5xl space-y-5 page-enter">
       <div class="flex flex-wrap items-end justify-between gap-3">
@@ -248,11 +251,58 @@ interface VariantRow {
                         <app-icon name="trash" [size]="14" />
                       </button>
                     </div>
+                    <div class="mt-2 grid gap-2 md:grid-cols-2">
+                      <input class="input font-mono" placeholder="Barcode (optional)" [value]="variant.barcode || ''" (input)="updateVariant(index, 'barcode', $event)" />
+                      <select class="input" [value]="variant.barcodeType || 'Code128'" (change)="updateVariant(index, 'barcodeType', $event)">
+                        <option value="Code128">Code 128</option>
+                        <option value="Code39">Code 39</option>
+                        <option value="EAN13">EAN-13</option>
+                        <option value="EAN8">EAN-8</option>
+                        <option value="UPC">UPC-A</option>
+                        <option value="QRCode">QR Code</option>
+                      </select>
+                    </div>
                   </div>
                 }
               </div>
             }
           </section>
+
+          <section class="admin-card space-y-4">
+            <div>
+              <h3 class="text-sm font-semibold text-ink-900">Barcode (POS)</h3>
+              <p class="text-xs text-ink-400">Optional - used for point-of-sale scanning. You can also generate barcodes after creating the product.</p>
+            </div>
+            <div class="grid gap-4 md:grid-cols-2">
+              <div>
+                <label class="label" for="barcode">Barcode value</label>
+                <input id="barcode" formControlName="barcode" class="input font-mono" placeholder="e.g., 1234567890123" />
+                <p class="mt-1 text-xs text-ink-400">Leave empty to auto-generate later</p>
+              </div>
+              <div>
+                <label class="label" for="barcodeType">Barcode type</label>
+                <select id="barcodeType" formControlName="barcodeType" class="input">
+                  <option value="Code128">Code 128 (Recommended)</option>
+                  <option value="Code39">Code 39</option>
+                  <option value="EAN13">EAN-13</option>
+                  <option value="EAN8">EAN-8</option>
+                  <option value="UPC">UPC-A</option>
+                  <option value="QRCode">QR Code</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          @if (isEdit() && productId) {
+            <app-product-barcodes 
+              [productId]="productId" 
+              [variants]="variants()"
+              [barcodeValue]="form.controls.barcode.value || null"
+              [barcodeTypeValue]="form.controls.barcodeType.value || 'Code128'"
+              [barcodeImageUrlValue]="null"
+              [printHistoryValue]="barcodeHistory()">
+            </app-product-barcodes>
+          }
 
           <section class="admin-card space-y-4">
             <div>
@@ -296,6 +346,7 @@ export class ProductForm implements OnInit {
   readonly thumbnail = signal<string>('');
   readonly specs = signal<SpecRow[]>([]);
   readonly variants = signal<VariantRow[]>([]);
+  readonly barcodeHistory = signal<import('../../../core/models/api.models').BarcodePrintHistory[]>([]);
   readonly imageUrl = new FormControl('', { nonNullable: true });
   readonly loading = signal(true);
   readonly saving = signal(false);
@@ -318,7 +369,9 @@ export class ProductForm implements OnInit {
     seoTitle: [''],
     seoDescription: [''],
     isFeatured: [false],
-    isActive: [true]
+    isActive: [true],
+    barcode: [''],
+    barcodeType: ['Code128']
   });
 
   private productId: string | null = null;
@@ -419,11 +472,11 @@ export class ProductForm implements OnInit {
   addVariant(): void {
     this.variants.update((rows) => [
       ...rows,
-      { name: '', sku: '', price: this.form.controls.price.value, stock: 0, attributesText: '', imageUrl: '' }
+      { name: '', sku: '', price: this.form.controls.price.value, stock: 0, attributesText: '', imageUrl: '', barcode: '', barcodeType: 'Code128' }
     ]);
   }
 
-  updateVariant(index: number, field: 'name' | 'sku' | 'attributesText' | 'imageUrl', event: Event): void {
+  updateVariant(index: number, field: 'name' | 'sku' | 'attributesText' | 'imageUrl' | 'barcode' | 'barcodeType', event: Event): void {
     const value = (event.target as HTMLInputElement).value;
     this.variants.update((rows) => rows.map((row, i) => (i === index ? { ...row, [field]: value } : row)));
   }
@@ -482,8 +535,12 @@ export class ProductForm implements OnInit {
         price: variant.price,
         stock: variant.stock,
         attributes: this.parseAttributes(variant.attributesText),
-        imageUrl: variant.imageUrl.trim() || null
+        imageUrl: variant.imageUrl.trim() || null,
+        barcode: variant.barcode || null,
+        barcodeType: variant.barcodeType || 'Code128'
       })),
+      barcode: value.barcode || null,
+      barcodeType: value.barcodeType || 'Code128',
       tags: value.tagsText
         .split(',')
         .map((tag) => tag.trim())
@@ -530,8 +587,11 @@ export class ProductForm implements OnInit {
       seoTitle: detail.seoTitle ?? '',
       seoDescription: detail.seoDescription ?? '',
       isFeatured: detail.isFeatured,
-      isActive: detail.isActive
+      isActive: detail.isActive,
+      barcode: detail.barcode ?? '',
+      barcodeType: detail.barcodeType ?? 'Code128'
     });
+    this.barcodeHistory.set(detail.barcodePrintHistory ?? []);
     this.images.set(detail.images ?? []);
     this.thumbnail.set(detail.thumbnailUrl ?? detail.images?.[0] ?? '');
     this.specs.set(Object.entries(detail.specifications ?? {}).map(([key, value]) => ({ key, value })));
@@ -545,7 +605,9 @@ export class ProductForm implements OnInit {
         attributesText: Object.entries(variant.attributes ?? {})
           .map(([key, value]) => `${key}:${value}`)
           .join(', '),
-        imageUrl: variant.imageUrl ?? ''
+        imageUrl: variant.imageUrl ?? '',
+        barcode: variant.barcode ?? '',
+        barcodeType: variant.barcodeType ?? 'Code128'
       }))
     );
   }

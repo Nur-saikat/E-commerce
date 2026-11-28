@@ -6,8 +6,11 @@ namespace ECommerce.Infrastructure.Persistence;
 
 public class UnitOfWork : IUnitOfWork
 {
+    private readonly IMongoDatabase _database;
+
     public UnitOfWork(IMongoDatabase database)
     {
+        _database = database;
         Users = new MongoRepository<User>(database, "Users");
         Roles = new MongoRepository<Role>(database, "Roles");
         Permissions = new MongoRepository<Permission>(database, "Permissions");
@@ -76,4 +79,37 @@ public class UnitOfWork : IUnitOfWork
     public IMongoRepository<VoucherTransaction> VoucherTransactions { get; }
     public IMongoRepository<ReturnRequest> ReturnRequests { get; }
     public IMongoRepository<RegistrationOtp> RegistrationOtps { get; }
+
+    public async Task<Product?> GetByBarcodeAsync(string barcode, CancellationToken ct = default)
+    {
+        var filter = Builders<Product>.Filter.Eq(p => p.Barcode, barcode);
+        return await _database.GetCollection<Product>("Products")
+            .Find(filter)
+            .FirstOrDefaultAsync(ct);
+    }
+
+    public async Task<VariantBarcodeInfo?> GetVariantByBarcodeAsync(string barcode, CancellationToken ct = default)
+    {
+        var filter = Builders<Product>.Filter.ElemMatch(p => p.Variants, v => v.Barcode == barcode);
+        var product = await _database.GetCollection<Product>("Products")
+            .Find(filter)
+            .FirstOrDefaultAsync(ct);
+
+        if (product == null) return null;
+
+        var variant = product.Variants.FirstOrDefault(v => v.Barcode == barcode);
+        if (variant == null) return null;
+
+        return new VariantBarcodeInfo
+        {
+            ProductId = product.Id.ToString(),
+            ProductName = product.Name,
+            VariantId = variant.Id.ToString(),
+            VariantName = variant.Name,
+            Sku = variant.Sku,
+            Price = variant.Price,
+            Stock = variant.Stock,
+            ThumbnailUrl = variant.ImageUrl ?? product.ThumbnailUrl
+        };
+    }
 }

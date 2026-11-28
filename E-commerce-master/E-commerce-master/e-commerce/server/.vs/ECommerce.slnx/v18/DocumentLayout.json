@@ -1,25 +1,33 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\",
+  "WorkspaceRootPath": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F3606858-6E83-6E41-72A8-03FEB43CEED8}|src\\ECommerce.API\\ECommerce.API.csproj|f:\\angular\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F3606858-6E83-6E41-72A8-03FEB43CEED8}|src\\ECommerce.API\\ECommerce.API.csproj|solutionrelative:src\\ecommerce.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F3606858-6E83-6E41-72A8-03FEB43CEED8}|src\\ECommerce.API\\ECommerce.API.csproj|d:\\my project\\angular\\new folder (2)\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F3606858-6E83-6E41-72A8-03FEB43CEED8}|src\\ECommerce.API\\ECommerce.API.csproj|solutionrelative:src\\ecommerce.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A105F07D-E555-0938-5B71-03935E061C40}|src\\ECommerce.Infrastructure\\ECommerce.Infrastructure.csproj|f:\\angular\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.infrastructure\\persistence\\databaseseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A105F07D-E555-0938-5B71-03935E061C40}|src\\ECommerce.Infrastructure\\ECommerce.Infrastructure.csproj|d:\\my project\\angular\\new folder (2)\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.infrastructure\\persistence\\databaseseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A105F07D-E555-0938-5B71-03935E061C40}|src\\ECommerce.Infrastructure\\ECommerce.Infrastructure.csproj|solutionrelative:src\\ecommerce.infrastructure\\persistence\\databaseseeder.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{7BDDC32E-75D2-1E7B-4D57-CFEFA1B49E17}|src\\ECommerce.Application\\ECommerce.Application.csproj|f:\\angular\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.application\\services\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{FAE24AD3-68C8-627F-70AB-BF01DBDA893D}|src\\ECommerce.Domain\\ECommerce.Domain.csproj|d:\\my project\\angular\\new folder (2)\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.domain\\entities\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FAE24AD3-68C8-627F-70AB-BF01DBDA893D}|src\\ECommerce.Domain\\ECommerce.Domain.csproj|solutionrelative:src\\ecommerce.domain\\entities\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3606858-6E83-6E41-72A8-03FEB43CEED8}|src\\ECommerce.API\\ECommerce.API.csproj|d:\\my project\\angular\\new folder (2)\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3606858-6E83-6E41-72A8-03FEB43CEED8}|src\\ECommerce.API\\ECommerce.API.csproj|solutionrelative:src\\ecommerce.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BDDC32E-75D2-1E7B-4D57-CFEFA1B49E17}|src\\ECommerce.Application\\ECommerce.Application.csproj|d:\\my project\\angular\\new folder (2)\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.application\\services\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{7BDDC32E-75D2-1E7B-4D57-CFEFA1B49E17}|src\\ECommerce.Application\\ECommerce.Application.csproj|solutionrelative:src\\ecommerce.application\\services\\cartservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{FAE24AD3-68C8-627F-70AB-BF01DBDA893D}|src\\ECommerce.Domain\\ECommerce.Domain.csproj|f:\\angular\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.domain\\entities\\content.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{FAE24AD3-68C8-627F-70AB-BF01DBDA893D}|src\\ECommerce.Domain\\ECommerce.Domain.csproj|d:\\my project\\angular\\new folder (2)\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.domain\\entities\\content.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{FAE24AD3-68C8-627F-70AB-BF01DBDA893D}|src\\ECommerce.Domain\\ECommerce.Domain.csproj|solutionrelative:src\\ecommerce.domain\\entities\\content.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F3606858-6E83-6E41-72A8-03FEB43CEED8}|src\\ECommerce.API\\ECommerce.API.csproj|f:\\angular\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.api\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{F3606858-6E83-6E41-72A8-03FEB43CEED8}|src\\ECommerce.API\\ECommerce.API.csproj|d:\\my project\\angular\\new folder (2)\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.api\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F3606858-6E83-6E41-72A8-03FEB43CEED8}|src\\ECommerce.API\\ECommerce.API.csproj|solutionrelative:src\\ecommerce.api\\controllers\\cartcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -30,21 +38,109 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 16,
           "Children": [
             {
               "$type": "Bookmark",
-              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+              "Name": "ST:144:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:145:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:146:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:147:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:143:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:141:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:140:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:139:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:137:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:132:0:{75188d03-9892-4ae2-abf1-207126247ce5}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d98f7c4d-b652-422c-bcdf-3d0e2b2da2c1}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:138:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
             },
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\appsettings.json",
+              "RelativeDocumentMoniker": "src\\ECommerce.API\\appsettings.json",
+              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\appsettings.json",
+              "RelativeToolTip": "src\\ECommerce.API\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-28T10:08:23.762Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Product.cs",
+              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\Entities\\Product.cs",
+              "RelativeDocumentMoniker": "src\\ECommerce.Domain\\Entities\\Product.cs",
+              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\Entities\\Product.cs",
+              "RelativeToolTip": "src\\ECommerce.Domain\\Entities\\Product.cs",
+              "ViewState": "AgIAADQAAAAAAAAAAAAIwEwAAABHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-28T09:16:26.751Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
               "Title": "Program.cs",
-              "DocumentMoniker": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\Program.cs",
+              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\Program.cs",
               "RelativeDocumentMoniker": "src\\ECommerce.API\\Program.cs",
-              "ToolTip": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\Program.cs",
+              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\Program.cs",
               "RelativeToolTip": "src\\ECommerce.API\\Program.cs",
-              "ViewState": "AgIAAFgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAH8AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-19T05:12:14.738Z",
               "EditorCaption": "",
@@ -52,11 +148,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "Content.cs",
-              "DocumentMoniker": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\Entities\\Content.cs",
+              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\Entities\\Content.cs",
               "RelativeDocumentMoniker": "src\\ECommerce.Domain\\Entities\\Content.cs",
-              "ToolTip": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\Entities\\Content.cs",
+              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Domain\\Entities\\Content.cs",
               "RelativeToolTip": "src\\ECommerce.Domain\\Entities\\Content.cs",
               "ViewState": "AgIAADwAAAAAAAAAAAAwwCsAAAATAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -67,11 +163,11 @@
               "$type": "Document",
               "DocumentIndex": 1,
               "Title": "DatabaseSeeder.cs",
-              "DocumentMoniker": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Infrastructure\\Persistence\\DatabaseSeeder.cs",
+              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Infrastructure\\Persistence\\DatabaseSeeder.cs",
               "RelativeDocumentMoniker": "src\\ECommerce.Infrastructure\\Persistence\\DatabaseSeeder.cs",
-              "ToolTip": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Infrastructure\\Persistence\\DatabaseSeeder.cs",
+              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Infrastructure\\Persistence\\DatabaseSeeder.cs",
               "RelativeToolTip": "src\\ECommerce.Infrastructure\\Persistence\\DatabaseSeeder.cs",
-              "ViewState": "AgIAAPEBAAAAAAAAAAAEwAICAAAnAAAAAAAAAA==",
+              "ViewState": "AgIAAOsBAAAAAAAAAAAewA0CAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-17T17:47:34.828Z",
               "EditorCaption": "",
@@ -79,11 +175,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "CartService.cs",
-              "DocumentMoniker": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\Services\\CartService.cs",
+              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\Services\\CartService.cs",
               "RelativeDocumentMoniker": "src\\ECommerce.Application\\Services\\CartService.cs",
-              "ToolTip": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\Services\\CartService.cs",
+              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\Services\\CartService.cs",
               "RelativeToolTip": "src\\ECommerce.Application\\Services\\CartService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABAAAAAvAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -93,11 +189,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "CartController.cs",
-              "DocumentMoniker": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\Controllers\\CartController.cs",
+              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\Controllers\\CartController.cs",
               "RelativeDocumentMoniker": "src\\ECommerce.API\\Controllers\\CartController.cs",
-              "ToolTip": "F:\\Angular\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\Controllers\\CartController.cs",
+              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\Controllers\\CartController.cs",
               "RelativeToolTip": "src\\ECommerce.API\\Controllers\\CartController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",

@@ -65,3 +65,13 @@ public class PaymentVerificationResult
     public string? Message { get; set; }
     public string? RawResponse { get; set; }
 }
+
+public interface IBarcodeService
+{
+    Task<DTOs.GenerateBarcodeResponse> GenerateBarcodeAsync(string productId, DTOs.GenerateBarcodeRequest request, CancellationToken ct = default);
+    Task<DTOs.GenerateBarcodeResponse> GenerateVariantBarcodeAsync(string productId, string variantId, DTOs.GenerateBarcodeRequest request, CancellationToken ct = default);
+    Task<DTOs.PrintBarcodeResponse> PrintBarcodeAsync(string productId, DTOs.PrintBarcodeRequest request, CancellationToken ct = default);
+    Task<DTOs.ScanBarcodeResponse> ScanBarcodeAsync(string barcode, CancellationToken ct = default);
+    Task<DTOs.BarcodeImageResponse> GetBarcodeImageAsync(string productId, CancellationToken ct = default);
+    Task<DTOs.BarcodeImageResponse> GetVariantBarcodeImageAsync(string productId, string variantId, CancellationToken ct = default);
+}

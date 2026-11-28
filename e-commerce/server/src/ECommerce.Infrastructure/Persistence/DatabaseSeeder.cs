@@ -58,11 +58,50 @@ public class DatabaseSeeder
                 usersByName.Count, categories.Count, products.Count);
         }
 
+        await EnsureAdminUserAsync(ct);
         await EnsureBusinessPermissionsAsync(ct);
         await EnsurePaymentSettingsAsync(ct);
         await EnsureVoucherWalletAsync(ct);
         await EnsureProductCostsAsync(ct);
         await SeedBusinessDataAsync(ct);
+    }
+
+    private async Task EnsureAdminUserAsync(CancellationToken ct)
+    {
+        var users = _database.GetCollection<User>("Users");
+        var email = "admin@safwan.store";
+        var existing = await users.Find(u => u.Email == email).FirstOrDefaultAsync(ct);
+        var passwordHash = _passwordHasher.Hash("Admin@12345");
+
+        if (existing is null)
+        {
+            await users.InsertOneAsync(new User
+            {
+                FirstName = "Avery",
+                LastName = "Stone",
+                Email = email,
+                PasswordHash = passwordHash,
+                Role = AppRoles.SuperAdmin,
+                Permissions = Permissions.RoleDefaults.GetValueOrDefault(AppRoles.SuperAdmin, Array.Empty<string>()).ToList(),
+                EmailVerified = true,
+                Phone = "+8801636261058",
+                IsActive = true
+            }, cancellationToken: ct);
+            _logger.LogInformation("Created admin user {Email}", email);
+            return;
+        }
+
+        var updates = new List<UpdateDefinition<User>>
+        {
+            Builders<User>.Update.Set(u => u.PasswordHash, passwordHash),
+            Builders<User>.Update.Set(u => u.Role, AppRoles.SuperAdmin),
+            Builders<User>.Update.Set(u => u.IsActive, true),
+            Builders<User>.Update.Set(u => u.EmailVerified, true)
+        };
+        await users.UpdateOneAsync(
+            Builders<User>.Filter.Eq(u => u.Id, existing.Id),
+            Builders<User>.Update.Combine(updates), cancellationToken: ct);
+        _logger.LogInformation("Ensured admin user {Email} exists with default credentials", email);
     }
 
     private async Task EnsurePaymentSettingsAsync(CancellationToken ct)
@@ -806,8 +845,21 @@ public class DatabaseSeeder
                 SeoDescription = seed.Description,
                 CreatedAt = DateTime.UtcNow.AddDays(-(30 + (seeds.IndexOf(seed) * 3) % 90))
             };
+            
+            // Generate barcode for product using its actual Id
+            product.Barcode = GenerateProductBarcode(product.Id);
+            product.BarcodeType = BarcodeType.Code128;
+            
             foreach (var variant in product.Variants.Where(v => v.Price <= 0))
                 variant.Price = product.EffectivePrice;
+            
+            // Generate barcodes for variants
+            foreach (var variant in product.Variants)
+            {
+                variant.Barcode = GenerateVariantBarcode(variant.Id);
+                variant.BarcodeType = BarcodeType.Code128;
+            }
+            
             products.Add(product);
         }
 
@@ -1121,6 +1173,16 @@ public class DatabaseSeeder
     }
 
     private static string Img(string id) => $"https://images.unsplash.com/photo-{id}{ImageParams[0]}";
+
+    private static string GenerateProductBarcode(ObjectId productId)
+    {
+        return $"PRD{productId.ToString().Substring(0, 8)}";
+    }
+
+    private static string GenerateVariantBarcode(ObjectId variantId)
+    {
+        return $"VAR{variantId.ToString().Substring(0, 8)}";
+    }
 
     private static List<ProductVariant> Variants(string colorA, string colorB, string[] sizes, int stockPerVariant)
     {

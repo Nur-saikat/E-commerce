@@ -462,7 +462,7 @@ public class DatabaseSeeder
                 UserId = customer.Id,
                 Provider = PaymentProviders.Cod,
                 Amount = total,
-                Currency = "USD",
+                Currency = "TK",
                 Status = PaymentStatus.Paid,
                 TransactionId = $"SEED-TXN-{900100 + i}",
                 CreatedAt = created
@@ -806,8 +806,21 @@ public class DatabaseSeeder
                 SeoDescription = seed.Description,
                 CreatedAt = DateTime.UtcNow.AddDays(-(30 + (seeds.IndexOf(seed) * 3) % 90))
             };
+            
+            // Generate barcode for product using its actual Id
+            product.Barcode = GenerateProductBarcode(product.Id);
+            product.BarcodeType = BarcodeType.Code128;
+            
             foreach (var variant in product.Variants.Where(v => v.Price <= 0))
                 variant.Price = product.EffectivePrice;
+            
+            // Generate barcodes for variants
+            foreach (var variant in product.Variants)
+            {
+                variant.Barcode = GenerateVariantBarcode(variant.Id);
+                variant.BarcodeType = BarcodeType.Code128;
+            }
+            
             products.Add(product);
         }
 
@@ -1121,6 +1134,16 @@ public class DatabaseSeeder
     }
 
     private static string Img(string id) => $"https://images.unsplash.com/photo-{id}{ImageParams[0]}";
+
+    private static string GenerateProductBarcode(ObjectId productId)
+    {
+        return $"PRD{productId.ToString().Substring(0, 8)}";
+    }
+
+    private static string GenerateVariantBarcode(ObjectId variantId)
+    {
+        return $"VAR{variantId.ToString().Substring(0, 8)}";
+    }
 
     private static List<ProductVariant> Variants(string colorA, string colorB, string[] sizes, int stockPerVariant)
     {

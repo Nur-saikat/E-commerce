@@ -3,6 +3,25 @@ using MongoDB.Bson;
 
 namespace ECommerce.Domain.Entities;
 
+public enum BarcodeType
+{
+    Code128,
+    Code39,
+    EAN13,
+    EAN8,
+    UPC,
+    QRCode
+}
+
+public class BarcodePrintHistory
+{
+    public ObjectId Id { get; set; } = ObjectId.GenerateNewId();
+    public DateTime PrintedAt { get; set; } = DateTime.UtcNow;
+    public int Quantity { get; set; }
+    public string? PrintedBy { get; set; }
+    public string? Notes { get; set; }
+}
+
 public class Product : BaseEntity
 {
     public string Name { get; set; } = string.Empty;
@@ -35,6 +54,11 @@ public class Product : BaseEntity
     public string? SeoTitle { get; set; }
     public string? SeoDescription { get; set; }
 
+    // Barcode fields for POS integration
+    public string? Barcode { get; set; }
+    public BarcodeType BarcodeType { get; set; } = BarcodeType.Code128;
+    public List<BarcodePrintHistory> BarcodePrintHistory { get; set; } = new();
+
     public int TotalStock => Stock + Variants.Sum(v => v.Stock);
 }
 
@@ -47,4 +71,9 @@ public class ProductVariant
     public int Stock { get; set; }
     public Dictionary<string, string> Attributes { get; set; } = new();
     public string? ImageUrl { get; set; }
+
+    // Barcode fields for variant
+    public string? Barcode { get; set; }
+    public BarcodeType BarcodeType { get; set; } = BarcodeType.Code128;
+    public List<BarcodePrintHistory> BarcodePrintHistory { get; set; } = new();
 }

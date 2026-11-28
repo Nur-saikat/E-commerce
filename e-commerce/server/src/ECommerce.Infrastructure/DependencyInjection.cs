@@ -1,5 +1,6 @@
 using ECommerce.Application.Common.Interfaces;
 using ECommerce.Application.Common.Options;
+using ECommerce.Application.Services;
 using ECommerce.Infrastructure.Payments;
 using ECommerce.Infrastructure.Persistence;
 using ECommerce.Infrastructure.Security;
@@ -44,6 +45,7 @@ public static class DependencyInjection
         services.AddScoped<IPaymentProvider, CodPaymentProvider>();
         services.AddScoped<IPaymentProvider, StripePaymentProvider>();
         services.AddScoped<IPaymentProvider, SslCommerzPaymentProvider>();
+        services.AddScoped<IBarcodeService, BarcodeService>();
         services.AddHttpClient();
         services.AddScoped<MongoIndexInitializer>();
         services.AddScoped<DatabaseSeeder>();

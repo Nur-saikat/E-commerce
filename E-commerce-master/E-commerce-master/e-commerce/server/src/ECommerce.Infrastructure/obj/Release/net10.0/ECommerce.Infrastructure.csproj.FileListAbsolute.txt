@@ -37,3 +37,23 @@ F:\Angular\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\
 F:\Angular\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\obj\Release\net10.0\refint\ECommerce.Infrastructure.dll
 F:\Angular\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\obj\Release\net10.0\ECommerce.Infrastructure.pdb
 F:\Angular\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\obj\Release\net10.0\ref\ECommerce.Infrastructure.dll
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\bin\Release\net10.0\ECommerce.Infrastructure.deps.json
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\bin\Release\net10.0\ECommerce.Infrastructure.dll
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\bin\Release\net10.0\ECommerce.Infrastructure.pdb
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\bin\Release\net10.0\ECommerce.Application.dll
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\bin\Release\net10.0\ECommerce.Domain.dll
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\bin\Release\net10.0\ECommerce.Shared.dll
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\bin\Release\net10.0\ECommerce.Application.pdb
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\bin\Release\net10.0\ECommerce.Domain.pdb
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\bin\Release\net10.0\ECommerce.Shared.pdb
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\obj\Release\net10.0\ECommerce.Infrastructure.csproj.AssemblyReference.cache
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\obj\Release\net10.0\ECommerce.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\obj\Release\net10.0\ECommerce.Infrastructure.AssemblyInfoInputs.cache
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\obj\Release\net10.0\ECommerce.Infrastructure.AssemblyInfo.cs
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\obj\Release\net10.0\ECommerce.Infrastructure.csproj.CoreCompileInputs.cache
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\obj\Release\net10.0\ECommerce.Infrastructure.sourcelink.json
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\obj\Release\net10.0\ECommerc.B0B31267.Up2Date
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\obj\Release\net10.0\ECommerce.Infrastructure.dll
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\obj\Release\net10.0\refint\ECommerce.Infrastructure.dll
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\obj\Release\net10.0\ECommerce.Infrastructure.pdb
+D:\My Project\Angular\New folder (2)\E-commerce\E-commerce-master\E-commerce-master\e-commerce\server\src\ECommerce.Infrastructure\obj\Release\net10.0\ref\ECommerce.Infrastructure.dll

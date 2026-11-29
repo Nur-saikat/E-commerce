@@ -1,6 +1,6 @@
 import { isPlatformBrowser } from '@angular/common';
 import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
-import { Observable, catchError, finalize, shareReplay, tap, throwError } from 'rxjs';
+import { Observable, catchError, finalize, map, of, shareReplay, tap, throwError } from 'rxjs';
 import { ApiService } from './api.service';
 import { CartService } from './cart.service';
 import { ADMIN_ROLES, STORAGE_KEYS } from '../constants';
@@ -38,6 +38,33 @@ export class AuthService {
 
   constructor() {
     this.restoreSession();
+  }
+
+  initializeSession(): Observable<User | null> {
+    if (!this.isBrowser) return of(null);
+
+    const invalidateSession = () => {
+      this.clearSession();
+      return of(null);
+    };
+
+    if (!this.accessToken()) {
+      return this.refreshToken()
+        ? this.refresh().pipe(
+            map((res) => res.user),
+            catchError(invalidateSession)
+          )
+        : of(null);
+    }
+
+    if (this.accessTokenExpiresSoon()) {
+      return this.refresh().pipe(
+        map((res) => res.user),
+        catchError(invalidateSession)
+      );
+    }
+
+    return this.me().pipe(catchError(invalidateSession));
   }
 
   private restoreSession(): void {
@@ -152,6 +179,23 @@ export class AuthService {
       localStorage.removeItem(STORAGE_KEYS.refreshToken);
       localStorage.removeItem(STORAGE_KEYS.user);
       localStorage.removeItem(STORAGE_KEYS.cartId);
+    }
+  }
+
+  private accessTokenExpiresSoon(): boolean {
+    const token = this.accessToken();
+    if (!token) return true;
+
+    try {
+      const payload = token.split('.')[1];
+      if (!payload) return true;
+      const base64 = payload.replace(/-/g, '+').replace(/_/g, '/');
+      const padded = base64.padEnd(Math.ceil(base64.length / 4) * 4, '=');
+      const bytes = Uint8Array.from(atob(padded), (char) => char.charCodeAt(0));
+      const claims = JSON.parse(new TextDecoder().decode(bytes)) as { exp?: unknown };
+      return typeof claims.exp !== 'number' || claims.exp * 1000 <= Date.now() + 30_000;
+    } catch {
+      return true;
     }
   }
 

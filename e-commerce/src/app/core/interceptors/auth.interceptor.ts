@@ -5,6 +5,8 @@ import { APP_ENV } from '../../../environments/environment';
 import { STORAGE_KEYS } from '../constants';
 import { AuthService } from '../services/auth.service';
 
+const API_KEY_HEADER = 'X-Api-Key';
+
 const PUBLIC_AUTH_PATHS = [
   '/auth/login',
   '/auth/register',
@@ -22,7 +24,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = injector.get(AuthService);
   const token = auth.accessToken();
 
-  let headers = req.headers;
+  let headers = req.headers.set(API_KEY_HEADER, env.apiKey);
   if (typeof localStorage !== 'undefined') {
     const cartId = localStorage.getItem(STORAGE_KEYS.cartId);
     if (cartId) headers = headers.set('X-Cart-Id', cartId);
@@ -44,6 +46,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         switchMap((res) => {
           const retryHeaders = req.headers
             .set('Authorization', `Bearer ${res.accessToken}`)
+            .set(API_KEY_HEADER, env.apiKey)
             .set('X-Cart-Id', localStorage.getItem(STORAGE_KEYS.cartId) ?? req.headers.get('X-Cart-Id') ?? '');
           return next(req.clone({ headers: retryHeaders }));
         }),

@@ -2,6 +2,7 @@
 
 # Compiled output
 /dist
+/server/publish
 /tmp
 /out-tsc
 /bazel-out

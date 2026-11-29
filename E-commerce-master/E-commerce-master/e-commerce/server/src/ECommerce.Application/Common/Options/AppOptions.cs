@@ -3,10 +3,10 @@ namespace ECommerce.Application.Common.Options;
 public class AppOptions
 {
     public const string SectionName = "App";
-    public string FrontendBaseUrl { get; set; } = "http://localhost:4200";
+    public string FrontendBaseUrl { get; set; } = /*"http://localhost:4200"*/"http://118.179.41.2:12322";
     public bool ExposeResetToken { get; set; } = true;
     public bool ExposeOtp { get; set; }
-    public string[] CorsOrigins { get; set; } = { "http://localhost:4200" };
+    public string[] CorsOrigins { get; set; } = { "http://localhost:4200","http://118.179.41.2:12322" };
     public long MaxUploadBytes { get; set; } = 5 * 1024 * 1024;
     public string[] AllowedImageTypes { get; set; } = { "image/jpeg", "image/png", "image/webp", "image/gif" };
     public long MaxDocumentBytes { get; set; } = 10 * 1024 * 1024;
@@ -52,7 +52,7 @@ public class EmailOptions
     public int SmtpPort { get; set; } = 587;
     public string? SmtpUser { get; set; }
     public string? SmtpPassword { get; set; }
-    public string FromEmail { get; set; } = "no-reply@safwan.store";
+    public string FromEmail { get; set; } = "abdurnursaikat04@gmail.com";
     public string FromName { get; set; } = "Safwan";
     public bool EnableSsl { get; set; } = true;
 }

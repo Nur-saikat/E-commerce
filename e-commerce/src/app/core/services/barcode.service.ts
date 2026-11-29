@@ -24,11 +24,11 @@ export class BarcodeService {
   }
 
   getBarcodeImage(productId: string): Observable<BarcodeImageResponse> {
-    return this.api.get<BarcodeImageResponse>(`barcode/products/${productId}/image`);
+    return this.api.get<BarcodeImageResponse>(`barcode/products/${productId}/image`, { v: Date.now() });
   }
 
   getVariantBarcodeImage(productId: string, variantId: string): Observable<BarcodeImageResponse> {
-    return this.api.get<BarcodeImageResponse>(`barcode/products/${productId}/variants/${variantId}/image`);
+    return this.api.get<BarcodeImageResponse>(`barcode/products/${productId}/variants/${variantId}/image`, { v: Date.now() });
   }
 
   printBarcode(productId: string, request: PrintBarcodeRequest): Observable<PrintBarcodeResponse> {

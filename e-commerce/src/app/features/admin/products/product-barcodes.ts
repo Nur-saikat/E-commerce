@@ -1,10 +1,10 @@
-import { Component, inject, signal, Input } from '@angular/core';
+import { Component, EventEmitter, inject, Input, Output, signal } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { BarcodeService } from '../../../core/services/barcode.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { ConfirmService } from '../../../core/services/confirm.service';
-import { BarcodePrintHistory, GenerateBarcodeRequest, PrintBarcodeRequest } from '../../../core/models/api.models';
+import { BarcodePrintHistory, GenerateBarcodeRequest, GenerateBarcodeResponse, PrintBarcodeRequest } from '../../../core/models/api.models';
 import { Icon } from '../../../shared/components/icon/icon';
 
 @Component({
@@ -28,12 +28,11 @@ import { Icon } from '../../../shared/components/icon/icon';
           <div class="space-y-4">
             <div class="flex items-center justify-between p-4 bg-ink-50 rounded-xl">
               <div>
-                <p class="text-sm font-medium text-ink-900">Barcode Value</p>
-                <p class="text-2xl font-mono font-bold text-ink-900">{{ barcode() }}</p>
-                <p class="text-xs text-ink-500 mt-1">Type: {{ barcodeType() }}</p>
+                <p class="text-sm font-medium text-ink-900">Barcode Type</p>
+                <p class="text-lg font-semibold text-ink-900">{{ barcodeType() }}</p>
               </div>
               <div class="flex gap-2">
-                <button type="button" class="btn-secondary btn-sm" (click)="regenerateBarcode()" [disabled]="generating()">
+                <button type="button" class="btn-secondary btn-sm" (click)="regenerateBarcode()" [disabled]="generating()" aria-label="Regenerate barcode" title="Regenerate barcode">
                   <app-icon name="refresh" [size]="14" />
                 </button>
                 <button type="button" class="btn-primary btn-sm" (click)="showPrintForm.set(true)">
@@ -43,69 +42,68 @@ import { Icon } from '../../../shared/components/icon/icon';
             </div>
 
             @if (barcodeImageUrl()) {
-              <div class="flex justify-center p-4 bg-white rounded-xl border border-ink-200">
+              <figure class="flex flex-col items-center p-4 bg-white rounded-xl border border-ink-200">
                 <img [src]="barcodeImageUrl()" alt="Barcode" class="max-w-full h-auto" />
-              </div>
+                <figcaption class="mt-3 text-center font-mono text-lg font-semibold tracking-[0.18em] text-ink-900">
+                  {{ barcode() }}
+                </figcaption>
+              </figure>
             }
           </div>
         }
 
         @if (showGenerateForm()) {
-          <div class="mt-4 p-4 bg-ink-50 rounded-xl">
+          <div [formGroup]="generateForm" class="mt-4 p-4 bg-ink-50 rounded-xl">
             <h4 class="font-medium text-ink-900 mb-3">Generate New Barcode</h4>
-            <form [formGroup]="generateForm" (ngSubmit)="onGenerate()">
-              <div class="space-y-3">
-                <div>
-                  <label class="block text-sm font-medium text-ink-700 mb-1">Barcode Type</label>
-                  <select formControlName="barcodeType" class="input">
-                    <option value="Code128">Code 128 (Recommended)</option>
-                    <option value="Code39">Code 39</option>
-                    <option value="EAN13">EAN-13</option>
-                    <option value="EAN8">EAN-8</option>
-                    <option value="UPC">UPC-A</option>
-                    <option value="QRCode">QR Code</option>
-                  </select>
-                </div>
-                <div class="flex items-center gap-2">
-                  <input type="checkbox" formControlName="autoGenerate" id="autoGenerate" class="accent-ink-900" />
-                  <label for="autoGenerate" class="text-sm text-ink-700">Auto-generate barcode value</label>
-                </div>
-                <div class="flex gap-2">
-                  <button type="submit" class="btn-primary" [disabled]="generating()">
-                    {{ generating() ? 'Generating...' : 'Generate' }}
-                  </button>
-                  <button type="button" class="btn-secondary" (click)="showGenerateForm.set(false)">Cancel</button>
-                </div>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-sm font-medium text-ink-700 mb-1">Barcode Type</label>
+                <select formControlName="barcodeType" class="input">
+                  <option value="Code128">Code 128 (Recommended)</option>
+                  <option value="Code39">Code 39</option>
+                  <option value="EAN13">EAN-13</option>
+                  <option value="EAN8">EAN-8</option>
+                  <option value="UPC">UPC-A</option>
+                  <option value="QRCode">QR Code</option>
+                </select>
               </div>
-            </form>
+              <div class="flex items-center gap-2">
+                <input type="checkbox" formControlName="autoGenerate" id="autoGenerate" class="accent-ink-900" />
+                <label for="autoGenerate" class="text-sm text-ink-700">Auto-generate barcode value</label>
+              </div>
+              <div class="flex gap-2">
+                <button type="button" class="btn-primary" (click)="onGenerate()" [disabled]="generating()">
+                  {{ generating() ? 'Generating...' : 'Generate' }}
+                </button>
+                <button type="button" class="btn-secondary" (click)="showGenerateForm.set(false)">Cancel</button>
+              </div>
+            </div>
           </div>
         }
 
         @if (showPrintForm()) {
-          <div class="mt-4 p-4 bg-ink-50 rounded-xl">
+          <div [formGroup]="printForm" class="mt-4 p-4 bg-ink-50 rounded-xl">
             <h4 class="font-medium text-ink-900 mb-3">Print Barcode Labels</h4>
-            <form [formGroup]="printForm" (ngSubmit)="onPrint()">
-              <div class="space-y-3">
-                <div>
-                  <label class="block text-sm font-medium text-ink-700 mb-1">Quantity</label>
-                  <input type="number" formControlName="quantity" class="input" min="1" max="100" />
-                </div>
-                <div class="flex items-center gap-2">
-                  <input type="checkbox" formControlName="includeVariants" id="includeVariants" class="accent-ink-900" />
-                  <label for="includeVariants" class="text-sm text-ink-700">Include variant barcodes</label>
-                </div>
-                <div>
-                  <label class="block text-sm font-medium text-ink-700 mb-1">Notes (optional)</label>
-                  <input type="text" formControlName="notes" class="input" placeholder="e.g., Restock labels" />
-                </div>
-                <div class="flex gap-2">
-                  <button type="submit" class="btn-primary" [disabled]="printing()">
-                    {{ printing() ? 'Generating PDF...' : 'Print Labels' }}
-                  </button>
-                  <button type="button" class="btn-secondary" (click)="showPrintForm.set(false)">Cancel</button>
-                </div>
+            <div class="space-y-3">
+              <div>
+                <label class="block text-sm font-medium text-ink-700 mb-1">Quantity</label>
+                <input type="number" formControlName="quantity" class="input" min="1" max="100" />
               </div>
-            </form>
+              <div class="flex items-center gap-2">
+                <input type="checkbox" formControlName="includeVariants" id="includeVariants" class="accent-ink-900" />
+                <label for="includeVariants" class="text-sm text-ink-700">Include variant barcodes</label>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-ink-700 mb-1">Notes (optional)</label>
+                <input type="text" formControlName="notes" class="input" placeholder="e.g., Restock labels" />
+              </div>
+              <div class="flex gap-2">
+                <button type="button" class="btn-primary" (click)="onPrint()" [disabled]="printing()">
+                  {{ printing() ? 'Generating PDF...' : 'Print Labels' }}
+                </button>
+                <button type="button" class="btn-secondary" (click)="showPrintForm.set(false)">Cancel</button>
+              </div>
+            </div>
           </div>
         }
       </div>
@@ -125,11 +123,11 @@ import { Icon } from '../../../shared/components/icon/icon';
                 </div>
                 <div class="flex gap-2">
                   @if (!variant.barcode) {
-                    <button type="button" class="btn-secondary btn-sm" (click)="generateVariantBarcode(variant.id)" [disabled]="generating()">
+                    <button type="button" class="btn-secondary btn-sm" (click)="generateVariantBarcode(variant.id)" [disabled]="generating()" [attr.aria-label]="'Generate barcode for ' + variant.name" [attr.title]="'Generate barcode for ' + variant.name">
                       <app-icon name="tag" [size]="14" />
                     </button>
                   } @else {
-                    <button type="button" class="btn-secondary btn-sm" (click)="regenerateVariantBarcode(variant.id)" [disabled]="generating()">
+                    <button type="button" class="btn-secondary btn-sm" (click)="regenerateVariantBarcode(variant.id)" [disabled]="generating()" [attr.aria-label]="'Regenerate barcode for ' + variant.name" [attr.title]="'Regenerate barcode for ' + variant.name">
                       <app-icon name="refresh" [size]="14" />
                     </button>
                   }
@@ -175,6 +173,11 @@ export class ProductBarcodes {
   @Input() barcodeTypeValue: string = 'Code128';
   @Input() barcodeImageUrlValue: string | null = null;
   @Input() printHistoryValue: BarcodePrintHistory[] = [];
+  @Output() barcodeGenerated = new EventEmitter<GenerateBarcodeResponse>();
+  @Output() variantBarcodeGenerated = new EventEmitter<{
+    variantId: string;
+    result: GenerateBarcodeResponse;
+  }>();
 
   barcode = signal<string | null>(null);
   barcodeType = signal<string>('Code128');
@@ -235,6 +238,7 @@ export class ProductBarcodes {
         this.barcodeType.set(response.barcodeType);
         this.barcodeImageUrl.set(response.barcodeImageUrl);
         this.showGenerateForm.set(false);
+        this.barcodeGenerated.emit(response);
         this.toast.success('Barcode generated successfully');
         this.generating.set(false);
       },
@@ -258,9 +262,9 @@ export class ProductBarcodes {
 
     this.barcodeService.generateVariantBarcode(this.productId, variantId, request).subscribe({
       next: (response) => {
+        this.variantBarcodeGenerated.emit({ variantId, result: response });
         this.toast.success('Variant barcode generated successfully');
         this.generating.set(false);
-        // Emit event to refresh variants
       },
       error: (err) => {
         this.toast.error(err?.error?.message ?? 'Failed to generate variant barcode');

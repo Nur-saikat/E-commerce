@@ -20,6 +20,8 @@ export const API_BASE_URL: string =
   Platform.OS === 'web' ? webApiBase() : 'http://118.179.41.2:9876/api';
 
 
+export const API_KEY = 'safwan_Gh7EaeVFf_f7aX6Mcv8vEGt32XrP0omhUUaUlc35C3U';
+
 export const API_ORIGIN = API_BASE_URL.replace(/\/api\/?$/, '');
 
 export const STORAGE_KEYS = {

@@ -19,12 +19,23 @@ import { MoneyPipe } from '../../shared/pipes/money.pipe';
   imports: [RouterLink, RouterLinkActive, ReactiveFormsModule, Icon, AssetUrlPipe, MoneyPipe],
   template: `
     <div class="bg-ink-950 px-4 py-2 text-center text-[10px] font-medium uppercase tracking-[0.22em] text-cream/80">
-      <span class="inline-flex items-center gap-2">
-        <app-icon name="truck" [size]="13" />
-        Complimentary shipping on orders over {{ settings()?.freeShippingThreshold | money }}
-        <span class="hidden text-cream/40 sm:inline">·</span>
-        <span class="hidden sm:inline">Easy 30-day returns</span>
-      </span>
+      <div class="container-luxe flex flex-col items-center justify-center gap-1.5 sm:flex-row sm:gap-4">
+        <span class="inline-flex items-center gap-2">
+          <app-icon name="truck" [size]="13" />
+          Complimentary shipping on orders over {{ settings()?.freeShippingThreshold | money }}
+          <span class="hidden text-cream/40 sm:inline">·</span>
+          <span class="hidden sm:inline">Easy 30-day returns</span>
+        </span>
+        <a
+          [href]="apkDownloadUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-cream underline decoration-gold-500/60 underline-offset-4 transition hover:text-gold-400"
+        >
+          <app-icon name="download" [size]="12" />
+          Download Android app
+        </a>
+      </div>
     </div>
 
     <header class="sticky top-0 z-50 border-b border-ink-100 bg-cream/95 backdrop-blur-md">
@@ -263,6 +274,16 @@ import { MoneyPipe } from '../../shared/pipes/money.pipe';
               </a>
             }
             <a routerLink="/products" [queryParams]="{ onSale: true }" (click)="mobileOpen.set(false)" class="block rounded-xl px-3 py-2.5 text-sm font-medium text-danger hover:bg-white">Sale</a>
+            <a
+              [href]="apkDownloadUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+              (click)="mobileOpen.set(false)"
+              class="flex items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium text-ink-800 hover:bg-white"
+            >
+              <app-icon name="download" [size]="16" class="text-gold-600" />
+              Download Android app
+            </a>
             <a routerLink="/wishlist" (click)="mobileOpen.set(false)" class="block rounded-xl px-3 py-2.5 text-sm text-ink-700 hover:bg-white">Wishlist</a>
             <a routerLink="/track-order" (click)="mobileOpen.set(false)" class="block rounded-xl px-3 py-2.5 text-sm text-ink-700 hover:bg-white">Track your order</a>
           </nav>
@@ -307,6 +328,7 @@ export class SiteHeader implements OnInit, OnDestroy {
   private readonly toast = inject(ToastService);
 
   readonly settings = this.content.settings;
+  readonly apkDownloadUrl = 'http://118.179.41.2:9876/downloads/SafwanShop-release.apk';
   readonly categories = signal<Category[]>([]);
   readonly suggestions = signal<SearchSuggestion | null>(null);
   readonly mobileOpen = signal(false);

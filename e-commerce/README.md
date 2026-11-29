@@ -126,7 +126,8 @@ Verify:
 
 ```bash
 curl http://localhost:5080/api/health
-curl http://localhost:5080/api/products?page=1&pageSize=4
+curl -H "X-Api-Key: safwan_Gh7EaeVFf_f7aX6Mcv8vEGt32XrP0omhUUaUlc35C3U" \
+  "http://localhost:5080/api/products?page=1&pageSize=4"
 ```
 
 Swagger UI: `http://localhost:5080/swagger` (the OpenAPI document is at `/swagger/v1/swagger.json`).
@@ -140,7 +141,7 @@ npm install
 npm start
 ```
 
-Open `http://localhost:4200`. The development environment (`src/environments/environment.ts`) points the API at `http://localhost:5080/api` and uploaded images at `http://localhost:5080`.
+Open `http://localhost:4200`. The development environment uses same-origin `/api` and `/uploads/` URLs, and `proxy.conf.json` forwards both to the local API at `http://127.0.0.1:5080`.
 
 ### Seeded accounts
 
@@ -156,12 +157,12 @@ Change or remove these accounts before exposing an environment publicly. Set `SE
 
 ### Frontend
 
-Angular never holds secrets, database credentials or payment secret keys.
+Angular never holds secrets, database credentials or payment secret keys. The `apiKey` value in each environment file is a public client identifier, not a credential that grants user or admin access.
 
 | File | Purpose | API base | Asset base |
 | --- | --- | --- | --- |
-| `src/environments/environment.ts` | `ng serve` / development | `http://localhost:5080/api` | `http://localhost:5080` |
-| `src/environments/environment.production.ts` | replaced automatically by `ng build` | `/api` | `""` (same origin) |
+| `src/environments/environment.ts` | `ng serve` / development | `/api` (proxied to `127.0.0.1:5080`) | `/uploads/` (same proxy) |
+| `src/environments/environment.production.ts` | replaced automatically by `ng build` | `http://118.179.41.2:9876/api` | `http://118.179.41.2:9876/` |
 
 The production values assume the SPA and API are served from the same origin behind Nginx, which is how `Dockerfile` and `nginx/default.conf` are set up. If you host the API on another domain, update `apiBaseUrl`/`assetBaseUrl` in `environment.production.ts` and rebuild.
 
@@ -176,6 +177,7 @@ Configuration is merged from `appsettings.json`, `appsettings.{Environment}.json
 | `MongoDb__ConnectionString` | `mongodb://localhost:27017` | Use an Atlas `mongodb+srv://` URI in production |
 | `MongoDb__DatabaseName` | `LuxeCommerceDb` | Database name |
 | `Jwt__Secret` | empty | **Required**, at least 32 characters. The API refuses to start otherwise |
+| `ApiKey__Key` | shared client key in Development | **Required**, at least 32 characters. Sent by clients as `X-Api-Key` |
 | `Jwt__Issuer` | `ECommerce.API` | Must match token validation |
 | `Jwt__Audience` | `ECommerce.Client` | Must match token validation |
 | `Jwt__AccessTokenMinutes` | `30` | Access-token lifetime |
@@ -208,6 +210,14 @@ openssl rand -base64 48
 ```
 
 ## API
+
+### Client API key
+
+Every `/api` request must include `X-Api-Key`, except `GET /api/health` and `/api/payments/webhook/{provider}`. The Angular website and mobile app send the same configured key automatically. Payment webhooks remain exempt because external providers do not send this header; their signatures and server-side verification still apply.
+
+This key is embedded in browser JavaScript and APK bundles, so it is public and extractable. It can identify approved clients and block casual unconfigured callers, but it cannot keep a determined caller out and must never replace JWT authentication, permission checks, rate limits or webhook verification.
+
+To rotate it, generate a new value, update `ApiKey__Key` (or `API_CLIENT_KEY` in `.env`), update `apiKey` in both Angular environment files and `API_KEY` in `mobile/src/config.ts`, then rebuild and redeploy both clients and the API.
 
 All responses use the same envelope:
 
@@ -320,7 +330,7 @@ The stack runs three containers: MongoDB, the API and Nginx serving the built SP
    cp .env.example .env
    ```
 
-2. Set at least `JWT_SECRET` in `.env`:
+2. Set at least `JWT_SECRET` in `.env`, and review or rotate `API_CLIENT_KEY` before deployment:
 
    ```bash
    openssl rand -base64 48
@@ -337,7 +347,7 @@ The stack runs three containers: MongoDB, the API and Nginx serving the built SP
 4. Open:
 
    - Storefront: `http://localhost:8080`
-   - API: `http://localhost:5080/api`
+   - API: `http://localhost:9876/api`
    - Swagger: `http://localhost:8080/swagger/`
 
 5. Follow logs:
@@ -353,6 +363,8 @@ The stack runs three containers: MongoDB, the API and Nginx serving the built SP
    ```
 
 The default `SEED_ENABLED=true` seeds demo data on the first start against an empty database. Set it to `false` for a clean production catalog and create your first administrator through the seeded flow or by promoting an existing user; run the seed once in a staging environment if you need the demo content. **Do not run seeded demo data in a live store.**
+
+When upgrading an older deployment, publish the rebuilt website and distribute the rebuilt mobile app before restarting the API with `ApiKeyMiddleware` enabled. Older website/APK bundles do not send `X-Api-Key` and will receive 401 responses after enforcement is enabled. `API_CLIENT_KEY` must exactly match `apiKey` in both Angular environments and `API_KEY` in `mobile/src/config.ts`.
 
 Useful lifecycle commands:
 

@@ -3,12 +3,35 @@
   "WorkspaceRootPath": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{F3606858-6E83-6E41-72A8-03FEB43CEED8}|src\\ECommerce.API\\ECommerce.API.csproj|d:\\my project\\angular\\new folder (2)\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.api\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F3606858-6E83-6E41-72A8-03FEB43CEED8}|src\\ECommerce.API\\ECommerce.API.csproj|solutionrelative:src\\ecommerce.api\\controllers\\productscontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BDDC32E-75D2-1E7B-4D57-CFEFA1B49E17}|src\\ECommerce.Application\\ECommerce.Application.csproj|d:\\my project\\angular\\new folder (2)\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.application\\dtos\\catalogdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BDDC32E-75D2-1E7B-4D57-CFEFA1B49E17}|src\\ECommerce.Application\\ECommerce.Application.csproj|solutionrelative:src\\ecommerce.application\\dtos\\catalogdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{F3606858-6E83-6E41-72A8-03FEB43CEED8}|src\\ECommerce.API\\ECommerce.API.csproj|d:\\my project\\angular\\new folder (2)\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
       "RelativeMoniker": "D:0:0:{F3606858-6E83-6E41-72A8-03FEB43CEED8}|src\\ECommerce.API\\ECommerce.API.csproj|solutionrelative:src\\ecommerce.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F3606858-6E83-6E41-72A8-03FEB43CEED8}|src\\ECommerce.API\\ECommerce.API.csproj|d:\\my project\\angular\\new folder (2)\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F3606858-6E83-6E41-72A8-03FEB43CEED8}|src\\ECommerce.API\\ECommerce.API.csproj|solutionrelative:src\\ecommerce.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{7BDDC32E-75D2-1E7B-4D57-CFEFA1B49E17}|src\\ECommerce.Application\\ECommerce.Application.csproj|d:\\my project\\angular\\new folder (2)\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.application\\common\\options\\appoptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BDDC32E-75D2-1E7B-4D57-CFEFA1B49E17}|src\\ECommerce.Application\\ECommerce.Application.csproj|solutionrelative:src\\ecommerce.application\\common\\options\\appoptions.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BDDC32E-75D2-1E7B-4D57-CFEFA1B49E17}|src\\ECommerce.Application\\ECommerce.Application.csproj|d:\\my project\\angular\\new folder (2)\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.application\\common\\interfaces\\services.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BDDC32E-75D2-1E7B-4D57-CFEFA1B49E17}|src\\ECommerce.Application\\ECommerce.Application.csproj|solutionrelative:src\\ecommerce.application\\common\\interfaces\\services.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BDDC32E-75D2-1E7B-4D57-CFEFA1B49E17}|src\\ECommerce.Application\\ECommerce.Application.csproj|d:\\my project\\angular\\new folder (2)\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.application\\common\\mappers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BDDC32E-75D2-1E7B-4D57-CFEFA1B49E17}|src\\ECommerce.Application\\ECommerce.Application.csproj|solutionrelative:src\\ecommerce.application\\common\\mappers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7BDDC32E-75D2-1E7B-4D57-CFEFA1B49E17}|src\\ECommerce.Application\\ECommerce.Application.csproj|d:\\my project\\angular\\new folder (2)\\e-commerce\\e-commerce-master\\e-commerce-master\\e-commerce\\server\\src\\ecommerce.application\\common\\businessmappers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7BDDC32E-75D2-1E7B-4D57-CFEFA1B49E17}|src\\ECommerce.Application\\ECommerce.Application.csproj|solutionrelative:src\\ecommerce.application\\common\\businessmappers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\My Project\\Angular\\New folder (2)\\E-commerce\\e-commerce\\server\\src\\ECommerce.Application\\Services\\BarcodeService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -18,7 +41,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 16,
+          "SelectedChildIndex": 17,
           "Children": [
             {
               "$type": "Bookmark",
@@ -86,31 +109,115 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\appsettings.json",
-              "RelativeDocumentMoniker": "src\\ECommerce.API\\appsettings.json",
-              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\appsettings.json",
-              "RelativeToolTip": "src\\ECommerce.API\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAEEAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-11-28T11:29:30.627Z",
+              "DocumentIndex": 1,
+              "Title": "CatalogDtos.cs",
+              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\DTOs\\CatalogDtos.cs",
+              "RelativeDocumentMoniker": "src\\ECommerce.Application\\DTOs\\CatalogDtos.cs",
+              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\DTOs\\CatalogDtos.cs",
+              "RelativeToolTip": "src\\ECommerce.Application\\DTOs\\CatalogDtos.cs",
+              "ViewState": "AgIAAFkAAAAAAAAAAAAjwGUAAAANAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T11:18:14.904Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Program.cs",
-              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\Program.cs",
-              "RelativeDocumentMoniker": "src\\ECommerce.API\\Program.cs",
-              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\Program.cs",
-              "RelativeToolTip": "src\\ECommerce.API\\Program.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAwwB0AAABYAAAAAAAAAA==",
+              "DocumentIndex": 0,
+              "Title": "ProductsController.cs",
+              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\Controllers\\ProductsController.cs",
+              "RelativeDocumentMoniker": "src\\ECommerce.API\\Controllers\\ProductsController.cs",
+              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\Controllers\\ProductsController.cs",
+              "RelativeToolTip": "src\\ECommerce.API\\Controllers\\ProductsController.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAIA4wFMAAAAEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-28T11:18:29.825Z",
+              "WhenOpened": "2026-11-29T11:15:06.556Z",
               "EditorCaption": "",
               "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\appsettings.json",
+              "RelativeDocumentMoniker": "src\\ECommerce.API\\appsettings.json",
+              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.API\\appsettings.json",
+              "RelativeToolTip": "src\\ECommerce.API\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAeAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-11-29T11:10:42.37Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AppOptions.cs",
+              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\Common\\Options\\AppOptions.cs",
+              "RelativeDocumentMoniker": "src\\ECommerce.Application\\Common\\Options\\AppOptions.cs",
+              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\Common\\Options\\AppOptions.cs",
+              "RelativeToolTip": "src\\ECommerce.Application\\Common\\Options\\AppOptions.cs",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAIwDoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T11:03:17.36Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Services.cs",
+              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\Common\\Interfaces\\Services.cs",
+              "RelativeDocumentMoniker": "src\\ECommerce.Application\\Common\\Interfaces\\Services.cs",
+              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\Common\\Interfaces\\Services.cs",
+              "RelativeToolTip": "src\\ECommerce.Application\\Common\\Interfaces\\Services.cs",
+              "ViewState": "AgIAADgAAAAAAAAAAAA1wAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T11:03:09.271Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Mappers.cs",
+              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\Common\\Mappers.cs",
+              "RelativeDocumentMoniker": "src\\ECommerce.Application\\Common\\Mappers.cs",
+              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\Common\\Mappers.cs",
+              "RelativeToolTip": "src\\ECommerce.Application\\Common\\Mappers.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T11:03:02.703Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "BusinessMappers.cs",
+              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\Common\\BusinessMappers.cs",
+              "RelativeDocumentMoniker": "src\\ECommerce.Application\\Common\\BusinessMappers.cs",
+              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\E-commerce-master\\E-commerce-master\\e-commerce\\server\\src\\ECommerce.Application\\Common\\BusinessMappers.cs",
+              "RelativeToolTip": "src\\ECommerce.Application\\Common\\BusinessMappers.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T11:03:01.365Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "BarcodeService.cs",
+              "DocumentMoniker": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\e-commerce\\server\\src\\ECommerce.Application\\Services\\BarcodeService.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\..\\e-commerce\\server\\src\\ECommerce.Application\\Services\\BarcodeService.cs",
+              "ToolTip": "D:\\My Project\\Angular\\New folder (2)\\E-commerce\\e-commerce\\server\\src\\ECommerce.Application\\Services\\BarcodeService.cs",
+              "RelativeToolTip": "..\\..\\..\\..\\e-commerce\\server\\src\\ECommerce.Application\\Services\\BarcodeService.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAIAwwCoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-29T11:00:58.868Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
             }
           ]
         }

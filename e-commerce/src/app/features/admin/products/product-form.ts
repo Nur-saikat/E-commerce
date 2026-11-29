@@ -5,6 +5,7 @@ import { finalize } from 'rxjs';
 import {
   Brand,
   Category,
+  GenerateBarcodeResponse,
   ProductDetail,
   ProductRequest,
   ProductVariantRequest
@@ -300,7 +301,9 @@ interface VariantRow {
               [barcodeValue]="form.controls.barcode.value || null"
               [barcodeTypeValue]="form.controls.barcodeType.value || 'Code128'"
               [barcodeImageUrlValue]="null"
-              [printHistoryValue]="barcodeHistory()">
+              [printHistoryValue]="barcodeHistory()"
+              (barcodeGenerated)="onBarcodeGenerated($event)"
+              (variantBarcodeGenerated)="onVariantBarcodeGenerated($event)">
             </app-product-barcodes>
           }
 
@@ -488,6 +491,19 @@ export class ProductForm implements OnInit {
 
   removeVariant(index: number): void {
     this.variants.update((rows) => rows.filter((_, i) => i !== index));
+  }
+
+  onBarcodeGenerated(response: GenerateBarcodeResponse): void {
+    this.form.patchValue({
+      barcode: response.barcode,
+      barcodeType: response.barcodeType
+    });
+  }
+
+  onVariantBarcodeGenerated(event: { variantId: string; result: GenerateBarcodeResponse }): void {
+    this.variants.update((rows) => rows.map((variant) => variant.id === event.variantId
+      ? { ...variant, barcode: event.result.barcode, barcodeType: event.result.barcodeType }
+      : variant));
   }
 
   submit(): void {

@@ -30,6 +30,12 @@ public class JwtOptions
     public int RefreshTokenDays { get; set; } = 7;
 }
 
+public class ApiKeyOptions
+{
+    public const string SectionName = "ApiKey";
+    public string Key { get; set; } = string.Empty;
+}
+
 public class MongoOptions
 {
     public const string SectionName = "MongoDb";

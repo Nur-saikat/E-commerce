@@ -1,4 +1,4 @@
-import { API_BASE_URL } from '../config';
+import { API_BASE_URL, API_KEY } from '../config';
 import type { ApiEnvelope, PaginationMeta, PagedResult } from './types';
 
 export class ApiError extends Error {
@@ -89,7 +89,7 @@ async function refreshSession(): Promise<boolean> {
       try {
         const response = await fetch(`${API_BASE_URL}/auth/refresh-token`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
+          headers: { 'Content-Type': 'application/json', 'X-Api-Key': API_KEY },
           body: JSON.stringify({ refreshToken: usedToken }),
         });
         if (!response.ok) return false;
@@ -143,7 +143,11 @@ function buildUrl(path: string, query?: Record<string, any>): string {
 }
 
 async function rawRequest(path: string, options: RequestOptions = {}, retried = false): Promise<Response> {
-  const headers: Record<string, string> = { Accept: 'application/json', ...(options.headers ?? {}) };
+  const headers: Record<string, string> = {
+    Accept: 'application/json',
+    ...(options.headers ?? {}),
+    'X-Api-Key': API_KEY,
+  };
   if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
   if (cartId) headers['X-Cart-Id'] = cartId;
 

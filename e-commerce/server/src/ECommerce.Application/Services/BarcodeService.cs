@@ -2,6 +2,7 @@ using ECommerce.Application.Common.Interfaces;
 using ECommerce.Application.DTOs;
 using ECommerce.Domain.Entities;
 using ECommerce.Shared.Common;
+using ECommerce.Shared.Exceptions;
 using MongoDB.Bson;
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
@@ -27,7 +28,7 @@ public class BarcodeService : IBarcodeService
     {
         var product = await _unitOfWork.Products.GetByIdAsync(ObjectId.Parse(productId), ct);
         if (product == null)
-            throw new InvalidOperationException("Product not found");
+            throw new NotFoundException("Product not found");
 
         var barcodeType = ParseBarcodeType(request.BarcodeType);
         var barcode = request.AutoGenerate ? GenerateBarcodeValue(product, barcodeType) : product.Barcode ?? GenerateBarcodeValue(product, barcodeType);
@@ -52,11 +53,11 @@ public class BarcodeService : IBarcodeService
     {
         var product = await _unitOfWork.Products.GetByIdAsync(ObjectId.Parse(productId), ct);
         if (product == null)
-            throw new InvalidOperationException("Product not found");
+            throw new NotFoundException("Product not found");
 
         var variant = product.Variants.FirstOrDefault(v => v.Id == ObjectId.Parse(variantId));
         if (variant == null)
-            throw new InvalidOperationException("Variant not found");
+            throw new NotFoundException("Variant not found");
 
         var barcodeType = ParseBarcodeType(request.BarcodeType);
         var barcode = request.AutoGenerate ? GenerateBarcodeValue(variant, barcodeType) : variant.Barcode ?? GenerateBarcodeValue(variant, barcodeType);
@@ -81,7 +82,7 @@ public class BarcodeService : IBarcodeService
     {
         var product = await _unitOfWork.Products.GetByIdAsync(ObjectId.Parse(productId), ct);
         if (product == null)
-            throw new InvalidOperationException("Product not found");
+            throw new NotFoundException("Product not found");
 
         if (string.IsNullOrEmpty(product.Barcode))
             throw new InvalidOperationException("Product does not have a barcode. Generate a barcode first.");
@@ -105,8 +106,11 @@ public class BarcodeService : IBarcodeService
         // Add variant labels if requested
         if (request.IncludeVariants)
         {
-            foreach (var variant in product.Variants.Where(v => !string.IsNullOrEmpty(v.Barcode)))
+            foreach (var variant in product.Variants)
             {
+                if (string.IsNullOrEmpty(variant.Barcode))
+                    continue;
+
                 for (int i = 0; i < request.Quantity; i++)
                 {
                     labels.Add(new BarcodeLabel
@@ -149,7 +153,7 @@ public class BarcodeService : IBarcodeService
     {
         var product = await _unitOfWork.Products.GetByIdAsync(ObjectId.Parse(productId), ct);
         if (product == null)
-            throw new InvalidOperationException("Product not found");
+            throw new NotFoundException("Product not found");
         if (string.IsNullOrEmpty(product.Barcode))
             throw new InvalidOperationException("Product does not have a barcode");
 
@@ -166,11 +170,11 @@ public class BarcodeService : IBarcodeService
     {
         var product = await _unitOfWork.Products.GetByIdAsync(ObjectId.Parse(productId), ct);
         if (product == null)
-            throw new InvalidOperationException("Product not found");
+            throw new NotFoundException("Product not found");
 
         var variant = product.Variants.FirstOrDefault(v => v.Id == ObjectId.Parse(variantId));
         if (variant == null)
-            throw new InvalidOperationException("Variant not found");
+            throw new NotFoundException("Variant not found");
         if (string.IsNullOrEmpty(variant.Barcode))
             throw new InvalidOperationException("Variant does not have a barcode");
 
@@ -303,6 +307,7 @@ public class BarcodeService : IBarcodeService
 
     private byte[] GenerateBarcodeImage(string barcode, BarcodeType type)
     {
+        var isQrCode = type == BarcodeType.QRCode;
         var writer = new BarcodeWriterPixelData
         {
             Format = type switch
@@ -317,19 +322,19 @@ public class BarcodeService : IBarcodeService
             },
             Options = new ZXing.Common.EncodingOptions
             {
-                Width = 300,
-                Height = 100,
-                Margin = 10
+                Width = isQrCode ? 320 : 480,
+                Height = isQrCode ? 320 : 160,
+                Margin = 20
             }
         };
 
         var pixelData = writer.Write(barcode);
-        return RgbToPng(pixelData.Width, pixelData.Height, pixelData.Pixels);
+        return BgraToPng(pixelData.Width, pixelData.Height, pixelData.Pixels);
     }
 
-    private static byte[] RgbToPng(int width, int height, byte[] rgb)
+    private static byte[] BgraToPng(int width, int height, byte[] bgra)
     {
-        const int bytesPerPixel = 3;
+        const int bytesPerPixel = 4;
         var stride = width * bytesPerPixel;
 
         using var raw = new MemoryStream();
@@ -337,7 +342,11 @@ public class BarcodeService : IBarcodeService
         row[0] = 0;
         for (var y = 0; y < height; y++)
         {
-            Buffer.BlockCopy(rgb, y * stride, row, 1, stride);
+            Buffer.BlockCopy(bgra, y * stride, row, 1, stride);
+            for (var x = 1; x <= stride; x += bytesPerPixel)
+            {
+                (row[x], row[x + 2]) = (row[x + 2], row[x]);
+            }
             raw.Write(row, 0, row.Length);
         }
 
@@ -359,7 +368,7 @@ public class BarcodeService : IBarcodeService
         WriteUInt32BE(ihdr, 0, (uint)width);
         WriteUInt32BE(ihdr, 4, (uint)height);
         ihdr[8] = 8;  // bit depth
-        ihdr[9] = 2;  // color type: truecolor RGB
+        ihdr[9] = 6;  // color type: truecolor RGBA
         WriteChunk(png, "IHDR", ihdr);
         WriteChunk(png, "IDAT", idat);
         WriteChunk(png, "IEND", Array.Empty<byte>());
@@ -429,10 +438,9 @@ public class BarcodeService : IBarcodeService
                     {
                         foreach (var label in labels)
                         {
-                            column.Item().Element(row =>
+                            column.Item().Element(labelContainer =>
                             {
-                                row.Padding(5);
-                                row.Row(row =>
+                                labelContainer.Padding(5).Row(row =>
                                 {
                                     row.RelativeItem().Column(col =>
                                     {
@@ -440,7 +448,11 @@ public class BarcodeService : IBarcodeService
                                         col.Item().Text($"SKU: {label.Sku}").FontSize(6);
                                         col.Item().Text($"${label.Price:F2}").FontSize(8).Bold();
                                     });
-                                    row.ConstantItem(80).Height(50).Image(new MemoryStream(GenerateBarcodeImageForPdf(label.Barcode, label.BarcodeType)));
+                                    row.ConstantItem(80).Column(barcode =>
+                                    {
+                                        barcode.Item().Width(70).Image(new MemoryStream(GenerateBarcodeImageForPdf(label.Barcode, label.BarcodeType)));
+                                        barcode.Item().Text(label.Barcode).FontSize(6).AlignCenter();
+                                    });
                                 });
                             });
                         }

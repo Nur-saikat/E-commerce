@@ -15,3 +15,40 @@ F:\Angular\E-commerce\e-commerce\server\src\ECommerce.Application\obj\Release\ne
 F:\Angular\E-commerce\e-commerce\server\src\ECommerce.Application\obj\Release\net10.0\refint\ECommerce.Application.dll
 F:\Angular\E-commerce\e-commerce\server\src\ECommerce.Application\obj\Release\net10.0\ECommerce.Application.pdb
 F:\Angular\E-commerce\e-commerce\server\src\ECommerce.Application\obj\Release\net10.0\ref\ECommerce.Application.dll
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-Black.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-BlackItalic.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-Bold.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-BoldItalic.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-ExtraBold.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-ExtraBoldItalic.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-ExtraLight.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-ExtraLightItalic.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-Italic.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-Light.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-LightItalic.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-Medium.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-MediumItalic.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-Regular.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-SemiBold.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-SemiBoldItalic.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-Thin.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\Lato-ThinItalic.ttf
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\LatoFont\OFL.txt
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\ECommerce.Application.deps.json
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\ECommerce.Application.dll
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\ECommerce.Application.pdb
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\ECommerce.Domain.dll
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\ECommerce.Shared.dll
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\ECommerce.Domain.pdb
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\bin\Release\net10.0\ECommerce.Shared.pdb
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\obj\Release\net10.0\ECommerce.Application.csproj.AssemblyReference.cache
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\obj\Release\net10.0\ECommerce.Application.GeneratedMSBuildEditorConfig.editorconfig
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\obj\Release\net10.0\ECommerce.Application.AssemblyInfoInputs.cache
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\obj\Release\net10.0\ECommerce.Application.AssemblyInfo.cs
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\obj\Release\net10.0\ECommerce.Application.csproj.CoreCompileInputs.cache
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\obj\Release\net10.0\ECommerce.Application.sourcelink.json
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\obj\Release\net10.0\ECommerc.670E0CBE.Up2Date
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\obj\Release\net10.0\ECommerce.Application.dll
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\obj\Release\net10.0\refint\ECommerce.Application.dll
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\obj\Release\net10.0\ECommerce.Application.pdb
+D:\My Project\Angular\New folder (2)\E-commerce\e-commerce\server\src\ECommerce.Application\obj\Release\net10.0\ref\ECommerce.Application.dll

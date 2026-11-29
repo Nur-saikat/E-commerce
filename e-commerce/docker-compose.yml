@@ -26,12 +26,14 @@ services:
       MongoDb__ConnectionString: mongodb://mongo:27017
       MongoDb__DatabaseName: ${MONGO_DB:-LuxeCommerceDb}
       Jwt__Secret: ${JWT_SECRET:?Set JWT_SECRET to a random string of at least 32 characters}
+      ApiKey__Key: ${API_CLIENT_KEY:?Set API_CLIENT_KEY to the same client key used by the website and APK}
       Jwt__Issuer: ${JWT_ISSUER:-ECommerce.API}
       Jwt__Audience: ${JWT_AUDIENCE:-ECommerce.Client}
       Jwt__AccessTokenMinutes: ${JWT_ACCESS_MINUTES:-30}
       Jwt__RefreshTokenDays: ${JWT_REFRESH_DAYS:-7}
       App__FrontendBaseUrl: ${PUBLIC_BASE_URL:-http://localhost:8080}
       App__CorsOrigins__0: ${PUBLIC_BASE_URL:-http://localhost:8080}
+      App__CorsOrigins__1: http://118.179.41.2:9876
       App__ExposeResetToken: "false"
       App__MaxUploadBytes: ${MAX_UPLOAD_BYTES:-5242880}
       Storage__Provider: Local
@@ -54,7 +56,7 @@ services:
     volumes:
       - uploads:/app/wwwroot/uploads
     ports:
-      - "5080:8080"
+      - "9876:8080"
 
   web:
     build:

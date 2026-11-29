@@ -589,14 +589,19 @@ public class CatalogService
         product.Images = images;
         product.ThumbnailUrl = CleanImageUrl(request.ThumbnailUrl) ?? images.FirstOrDefault();
         product.Specifications = request.Specifications ?? new();
-        product.Variants = MapVariants(request.Variants);
+        product.Variants = MapVariants(request.Variants, product.Variants);
         product.Tags = request.Tags;
         product.IsFeatured = request.IsFeatured;
         product.IsActive = request.IsActive;
         product.SeoTitle = request.SeoTitle;
         product.SeoDescription = request.SeoDescription;
-        product.Barcode = request.Barcode;
-        product.BarcodeType = Enum.TryParse<BarcodeType>(request.BarcodeType, true, out var bt) ? bt : BarcodeType.Code128;
+        if (!string.IsNullOrWhiteSpace(request.Barcode))
+        {
+            product.Barcode = request.Barcode.Trim();
+            product.BarcodeType = Enum.TryParse<BarcodeType>(request.BarcodeType, true, out var bt)
+                ? bt
+                : product.BarcodeType;
+        }
         product.UpdatedAt = DateTime.UtcNow;
         product.UpdatedBy = userId;
         await _uow.Products.UpdateAsync(product, ct);
@@ -668,19 +673,35 @@ public class CatalogService
         return existing is null ? slug : $"{slug}-{Guid.NewGuid().ToString("n")[..6]}";
     }
 
-    private static List<ProductVariant> MapVariants(List<ProductVariantRequest>? variants) =>
-        (variants ?? new()).Select(v => new ProductVariant
+    private static List<ProductVariant> MapVariants(List<ProductVariantRequest>? variants, List<ProductVariant>? existingVariants = null)
+    {
+        var existingMap = (existingVariants ?? new()).ToDictionary(v => v.Id);
+        return (variants ?? new()).Select(v =>
         {
-            Id = !string.IsNullOrWhiteSpace(v.Id) && ObjectId.TryParse(v.Id, out var vid) ? vid : ObjectId.GenerateNewId(),
-            Name = v.Name,
-            Sku = v.Sku,
-            Price = v.Price,
-            Stock = v.Stock,
-            Attributes = v.Attributes ?? new(),
-            ImageUrl = v.ImageUrl,
-            Barcode = v.Barcode,
-            BarcodeType = Enum.TryParse<BarcodeType>(v.BarcodeType, true, out var bt) ? bt : BarcodeType.Code128
+            var id = !string.IsNullOrWhiteSpace(v.Id) && ObjectId.TryParse(v.Id, out var vid)
+                ? vid
+                : ObjectId.GenerateNewId();
+            existingMap.TryGetValue(id, out var existing);
+            var hasBarcode = !string.IsNullOrWhiteSpace(v.Barcode);
+            var barcodeType = Enum.TryParse<BarcodeType>(v.BarcodeType, true, out var bt)
+                ? bt
+                : existing?.BarcodeType ?? BarcodeType.Code128;
+
+            return new ProductVariant
+            {
+                Id = id,
+                Name = v.Name,
+                Sku = v.Sku,
+                Price = v.Price,
+                Stock = v.Stock,
+                Attributes = v.Attributes ?? new(),
+                ImageUrl = v.ImageUrl,
+                Barcode = hasBarcode ? v.Barcode!.Trim() : existing?.Barcode,
+                BarcodeType = hasBarcode ? barcodeType : existing?.BarcodeType ?? BarcodeType.Code128,
+                BarcodePrintHistory = existing?.BarcodePrintHistory.ToList() ?? new()
+            };
         }).ToList();
+    }
 
     private static string? CleanImageUrl(string? url) => string.IsNullOrWhiteSpace(url) ? null : url.Trim();
 

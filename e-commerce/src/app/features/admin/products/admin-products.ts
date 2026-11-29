@@ -335,7 +335,9 @@ export class AdminProducts implements OnInit {
       isFeatured: detail.isFeatured,
       isActive: detail.isActive,
       seoTitle: detail.seoTitle,
-      seoDescription: detail.seoDescription
+      seoDescription: detail.seoDescription,
+      barcode: detail.barcode,
+      barcodeType: detail.barcodeType || 'Code128'
     };
   }
 }

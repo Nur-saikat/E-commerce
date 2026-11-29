@@ -43,6 +43,12 @@ if (string.IsNullOrWhiteSpace(jwt.Secret) || jwt.Secret.Length < 32)
     throw new InvalidOperationException(
         "Jwt:Secret is not configured. Provide a secret of at least 32 characters (for example via the Jwt__Secret environment variable).");
 
+var apiKey = builder.Configuration.GetSection(ApiKeyOptions.SectionName).Get<ApiKeyOptions>() ?? new ApiKeyOptions();
+if (string.IsNullOrWhiteSpace(apiKey.Key) || apiKey.Key.Trim().Length < 32)
+    throw new InvalidOperationException(
+        "ApiKey:Key is not configured. Provide a client API key of at least 32 characters (for example via the ApiKey__Key environment variable).");
+builder.Services.Configure<ApiKeyOptions>(builder.Configuration.GetSection(ApiKeyOptions.SectionName));
+
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     .AddJwtBearer(options =>
     {
@@ -161,9 +167,18 @@ builder.Services.AddSwaggerGen(options =>
         Description = "Paste the JWT access token returned by /api/auth/login."
     });
 
+    options.AddSecurityDefinition("ApiKey", new OpenApiSecurityScheme
+    {
+        Name = ApiKeyMiddleware.HeaderName,
+        Type = SecuritySchemeType.ApiKey,
+        In = ParameterLocation.Header,
+        Description = "Client API key shared by the website and mobile app."
+    });
+
     options.AddSecurityRequirement(document => new OpenApiSecurityRequirement
     {
-        { new OpenApiSecuritySchemeReference("Bearer", document), new List<string>() }
+        { new OpenApiSecuritySchemeReference("Bearer", document), new List<string>() },
+        { new OpenApiSecuritySchemeReference("ApiKey", document), new List<string>() }
     });
 });
 
@@ -178,6 +193,7 @@ app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseStaticFiles();
 app.UseCors("client");
 app.UseRateLimiter();
+app.UseMiddleware<ApiKeyMiddleware>();
 
 app.UseSwagger();
 app.UseSwaggerUI(options =>
